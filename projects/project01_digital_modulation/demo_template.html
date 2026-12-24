@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 01 · Wireless PHY Engineering Lab</title>
+<style>
+:root{--ink:#132438;--muted:#52677d;--line:#dce4ee;--bg:#f5f7fb;--blue:#2457c5;--teal:#087f74;--warn:#9a3412}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#14263e;color:white;padding:44px 24px 37px}header .wrap,main{max-width:1130px;margin:auto}header p{max-width:790px;color:#c9d8ec;margin:10px 0 0}h1{font-size:clamp(28px,4vw,42px);line-height:1.13;letter-spacing:-.03em;margin:8px 0 0}h2{font-size:24px;line-height:1.2;margin:0 0 7px;letter-spacing:-.02em}h3{font-size:18px;margin:0 0 8px}.tag{font-size:12px;letter-spacing:.10em;text-transform:uppercase;color:#b9d4ff;font-weight:700}main{padding:28px 18px 44px}section{margin-bottom:25px;padding:25px;background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 8px #13243808}.lead{color:var(--muted);margin:0 0 20px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}.chart{width:100%;display:block;overflow:visible}.plot{background:#fafbfd;border:1px solid var(--line);border-radius:9px;padding:5px}.controls{padding-top:3px}.field{margin:0 0 18px}label{display:block;font-weight:650;font-size:14px;margin-bottom:5px}select,input[type=range]{width:100%}select,button{background:white;border:1px solid #a7b4c5;border-radius:7px;padding:8px 10px;color:var(--ink);font:inherit}button{background:var(--blue);color:white;border-color:var(--blue);cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7db7ff;outline-offset:2px}input[type=range]{accent-color:var(--blue)}.inline{display:flex;justify-content:space-between;align-items:center;gap:12px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.metric{border-top:2px solid #91aadb;padding-top:9px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:22px;letter-spacing:-.02em}.note{font-size:13px;color:var(--muted);margin:12px 0 0}.legend{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:13px;margin:9px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.filters{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.filters label{margin:0;display:flex;align-items:center;gap:6px;font-weight:500}.filters input{accent-color:var(--blue)}table{width:100%;border-collapse:collapse;font-size:14px;table-layout:auto}th,td{padding:10px 7px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:12px}tr.selected{background:#e6f7f1;color:#075d50;font-weight:700}.decision{font-size:25px;font-weight:700;color:var(--teal);margin:9px 0}.no{color:var(--warn)}footer{color:var(--muted);font-size:13px;line-height:1.55;margin:12px 3px}code{color:#204783;background:#eef3fb;padding:2px 4px;border-radius:3px}.small{font-size:13px}.thresholds{display:flex;gap:10px;flex-wrap:wrap;margin-top:21px}.thresholds span{border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:13px}
+@media(max-width:760px){header{padding:28px 18px}.layout{grid-template-columns:1fr;gap:16px}section{padding:17px}main{padding:18px 12px}th,td{font-size:12px;padding:8px 4px}.metric strong{font-size:20px}}
+</style></head>
+<body><header><div class="wrap"><div class="tag">Wireless PHY Engineering Lab · Project 01</div><h1>End-to-end digital modulation</h1><p>Explore complex-baseband BPSK, QPSK, 16-QAM and 64-QAM. Change the channel quality, inspect receiver decisions, compare validated BER curves, and select a modulation under a reliability constraint.</p></div></header>
+<main>
+<section aria-labelledby="const-title"><h2 id="const-title">1. Live constellation and receiver</h2><p class="lead">The same unit-energy symbols experience different decision margins as the modulation order changes.</p>
+<div class="layout"><div><div class="plot"><svg id="constPlot" class="chart" viewBox="0 0 560 435" role="img" aria-label="Received and reference complex symbols"></svg></div><div class="legend"><span><i class="dot" style="background:#2563eb"></i>Received samples</span><span><i class="dot" style="background:#be6c12"></i>Reference symbols</span></div></div>
+<div class="controls"><div class="field"><label for="modulation">Modulation</label><select id="modulation"><option value="2">BPSK</option><option value="4">QPSK</option><option value="16" selected>16-QAM</option><option value="64">64-QAM</option></select></div>
+<div class="field"><div class="inline"><label for="snr">Symbol SNR (Es/N0)</label><strong id="snrLabel"></strong></div><input type="range" id="snr" min="0" max="30" step=".5" value="12"></div>
+<button id="resample" type="button">New noise realization</button><div class="metrics" aria-live="polite"><div class="metric"><span>Measured RMS EVM</span><strong id="evm"></strong></div><div class="metric"><span>Expected EVM</span><strong id="expectedEvm"></strong></div><div class="metric"><span>Observed bit errors</span><strong id="errors"></strong></div><div class="metric"><span>Live sample BER</span><strong id="liveBer"></strong></div></div>
+<p class="note" id="liveNote">600 independently generated symbols in the browser. The plot clips points outside its display range; metrics use all samples. Small samples cannot establish very low BER.</p></div></div></section>
+
+<section aria-labelledby="ber-title"><h2 id="ber-title">2. Reproducible BER benchmark</h2><p class="lead">Points are Python Monte Carlo results; dashed lines connect the exact analytical benchmarks. The horizontal axis is energy per bit, unlike the live symbol-SNR control above.</p>
+<div class="filters" id="berFilters"></div>
+<div class="plot"><svg class="chart" id="berPlot" viewBox="0 0 820 400" role="img" aria-label="BER on logarithmic scale vs Eb/N0, simulation and analytical reference"></svg></div>
+<div class="inline"><label for="inspectEb">Inspect measured Eb/N0</label><strong id="inspectValue"></strong></div><input id="inspectEb" type="range" min="0" max="14" step="2" value="6">
+<table aria-label="BER result at selected Eb/N0"><thead><tr><th>Modulation</th><th>Errors / bits</th><th>Simulated BER</th><th>Exact reference</th></tr></thead><tbody id="berTable"></tbody></table>
+<p class="note">Zero observed errors are omitted from the logarithmic chart, not interpreted as zero underlying BER. QAM exact reference integrates Gaussian probabilities across all decision intervals.</p></section>
+
+<section aria-labelledby="adapt-title"><h2 id="adapt-title">3. Adaptive modulation decision</h2><p class="lead">Choose the largest bits per symbol that satisfies a target predicted BER at the available symbol SNR.</p>
+<div class="layout"><div><div class="field"><div class="inline"><label for="adaptSNR">Available Es/N0</label><strong id="adaptSNRLabel"></strong></div><input id="adaptSNR" type="range" min="0" max="30" step=".5" value="18"></div><div class="field"><label for="target">Target uncoded BER</label><select id="target"><option value=".01">10⁻²</option><option value=".001" selected>10⁻³</option><option value=".0001">10⁻⁴</option><option value=".00001">10⁻⁵</option></select></div><div id="decision" class="decision" aria-live="polite"></div><div class="metrics"><div class="metric"><span>Raw data rate</span><strong id="rate"></strong></div><div class="metric"><span>Equivalent AWGN EVM</span><strong id="adaptEvm"></strong></div></div></div>
+<div><table aria-label="Predicted modulation eligibility"><thead><tr><th>Modulation</th><th>Predicted BER</th><th>Decision</th></tr></thead><tbody id="adaptTable"></tbody></table><p class="note">Exact BPSK/QPSK formulas and the nearest-neighbor Gray-QAM approximation; selection assumes fixed transmit power and symbol rate. No FEC, packet overhead, or real-time feedback.</p></div></div></section>
+<footer>Model scope: uncoded symbol-level complex AWGN with ideal timing, carrier phase, and channel knowledge. Reference RMS EVM uses aligned transmitted symbols. This educational simulation is neither a standard-compliant implementation nor hardware validation. The original Python benchmark, CSV data and tests are included in the repository package.</footer>
+</main>
+<script id="benchmark" type="application/json">__RESULTS_JSON__</script>
+<script>
+"use strict";
+const DATA=JSON.parse(document.getElementById("benchmark").textContent);
+const MODS=[{m:2,name:"BPSK",color:"#2563eb"},{m:4,name:"QPSK",color:"#0d9488"},{m:16,name:"16-QAM",color:"#d97706"},{m:64,name:"64-QAM",color:"#9333ea"}];
+const LEVELS={4:[-1,1],16:[-3,-1,3,1],64:[-7,-5,-1,-3,7,5,1,3]};
+const $=id=>document.getElementById(id), fmt=x=>x===0?"0 observed":x<1e-12?"< 1e−12":x.toExponential(3);
+function rngFor(seed){return ()=>{seed=(1664525*seed+1013904223)>>>0;return (seed+.5)/4294967296}}
+function normal(rng){return Math.sqrt(-2*Math.log(rng()))*Math.cos(2*Math.PI*rng())}
+function points(M){if(M===2)return [{x:-1,y:0},{x:1,y:0}];const a=LEVELS[M],norm=Math.sqrt(2*(M-1)/3);return Array.from({length:M},(_,i)=>({x:a[Math.floor(i/a.length)]/norm,y:a[i%a.length]/norm}));}
+function popcount(x){let n=0;while(x){n+=x&1;x>>>=1}return n;}
+let liveSeed=42;
+function live(){
+ const M=+$("modulation").value,snr=+$("snr").value,k=Math.log2(M),sigma=Math.sqrt(Math.pow(10,-snr/10)/2),pts=points(M),rng=rngFor(liveSeed);
+ const xy=[],n=600;let errE=0,refE=0,bitErrors=0;
+ for(let i=0;i<n;i++){
+   const index=Math.floor(rng()*M),s=pts[index],nx=sigma*normal(rng),ny=sigma*normal(rng),y={x:s.x+nx,y:s.y+ny};let best=0,dist=Infinity;
+   pts.forEach((p,j)=>{const d=(y.x-p.x)**2+(y.y-p.y)**2;if(d<dist){dist=d;best=j}});
+   bitErrors+=popcount(index^best);errE+=nx*nx+ny*ny;refE+=s.x*s.x+s.y*s.y;xy.push(y);
+ }
+ $("snrLabel").textContent=snr.toFixed(1)+" dB";
+ $("evm").textContent=(100*Math.sqrt(errE/refE)).toFixed(2)+"%";
+ $("expectedEvm").textContent=(100*Math.pow(10,-snr/20)).toFixed(2)+"%";
+ $("errors").textContent=bitErrors+" / "+n*k;
+ $("liveBer").textContent=fmt(bitErrors/(n*k));
+ const X=x=>280+x*90,Y=y=>210-y*90;
+ let h='<defs><clipPath id="liveclip"><rect x="55" y="15" width="450" height="390"/></clipPath></defs>';
+ for(let a=-2;a<=2;a++){h+='<line x1="'+X(a)+'" y1="15" x2="'+X(a)+'" y2="405" stroke="#dce4ee"/><line x1="55" y1="'+Y(a)+'" x2="505" y2="'+Y(a)+'" stroke="#dce4ee"/><text x="'+X(a)+'" y="423" font-size="12" text-anchor="middle" fill="#52677d">'+a+'</text><text x="46" y="'+(Y(a)+4)+'" font-size="12" text-anchor="end" fill="#52677d">'+a+'</text>'}
+ h+='<line x1="55" y1="210" x2="505" y2="210" stroke="#8294ab"/><line x1="280" y1="15" x2="280" y2="405" stroke="#8294ab"/><g clip-path="url(#liveclip)">';
+ xy.forEach(p=>h+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="2.1" fill="#2563eb" opacity=".34"/>');
+ pts.forEach(p=>h+='<path d="M'+(X(p.x)-4)+' '+Y(p.y)+' h8 M'+X(p.x)+' '+(Y(p.y)-4)+' v8" stroke="#be6c12" stroke-width="2"/>');
+ h+='</g><text x="533" y="214" fill="#132438" font-size="15">I</text><text x="286" y="13" fill="#132438" font-size="15">Q</text>';
+ $("constPlot").innerHTML=h;
+}
+$("berFilters").innerHTML=MODS.map(m=>'<label><input type="checkbox" data-mod="'+m.m+'" checked><i class="dot" style="background:'+m.color+'"></i>'+m.name+'</label>').join("")+'<label><input type="checkbox" id="showReference" checked>Exact reference</label>';
+function renderBer(){
+ const selected=MODS.filter(m=>document.querySelector('[data-mod="'+m.m+'"]').checked), ref=$("showReference").checked,eb=+$("inspectEb").value;
+ const X=x=>78+x*50,Y=y=>25-57.5*Math.log10(y);
+ let h='<defs><clipPath id="berclip"><rect x="78" y="25" width="700" height="345"/></clipPath></defs>';
+ for(let a=0;a<=6;a++){const y=25+57.5*a;h+='<line x1="78" y1="'+y+'" x2="778" y2="'+y+'" stroke="#dce4ee"/><text x="64" y="'+(y+4)+'" font-size="13" text-anchor="end" fill="#52677d">'+(a===0?"1":"1e−"+a)+'</text>'}
+ for(let x=0;x<=14;x+=2){h+='<line x1="'+X(x)+'" y1="25" x2="'+X(x)+'" y2="370" stroke="#e5ebf2"/><text x="'+X(x)+'" y="387" text-anchor="middle" font-size="13" fill="#52677d">'+x+'</text>'}
+ h+='<g clip-path="url(#berclip)"><line x1="'+X(eb)+'" x2="'+X(eb)+'" y1="25" y2="370" stroke="#64748b" stroke-dasharray="3 4"/>';
+ selected.forEach(m=>{const rows=DATA.ber_sweep.filter(r=>r.M===m.m);
+ if(ref){h+='<polyline points="'+rows.map(r=>X(r.EbN0_db)+','+Y(Math.max(r.ber_exact,1e-30))).join(' ')+'" stroke="'+m.color+'" stroke-dasharray="6 5" stroke-width="2" fill="none"/>';}
+ rows.filter(r=>r.errors>0).forEach(r=>h+='<circle cx="'+X(r.EbN0_db)+'" cy="'+Y(r.ber)+'" r="'+(Math.abs(r.EbN0_db-eb)<1e-8?5.5:3.5)+'" fill="'+m.color+'"><title>'+m.name+': '+r.ber.toExponential(4)+'</title></circle>');
+ });
+ h+='</g><text x="428" y="16" text-anchor="middle" fill="#132438" font-size="14">BER vs Eb/N0 (dB)</text>';
+ $("berPlot").innerHTML=h;$("inspectValue").textContent=eb+" dB";
+ $("berTable").innerHTML=selected.map(m=>{const r=DATA.ber_sweep.find(r=>r.M===m.m&&Math.abs(r.EbN0_db-eb)<1e-7);return '<tr><td>'+m.name+'</td><td>'+r.errors.toLocaleString()+' / '+r.n_bits.toLocaleString()+'</td><td>'+fmt(r.ber)+'</td><td>'+r.ber_exact.toExponential(3)+'</td></tr>'}).join("")||'<tr><td colspan="4">Select at least one modulation.</td></tr>';
+}
+function Q(x){const t=1/(1+.2316419*x);return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))))}
+function predict(M,snr){const g=Math.pow(10,snr/10);if(M===2)return Q(Math.sqrt(2*g));if(M===4)return Q(Math.sqrt(g));return 4/Math.log2(M)*(1-1/Math.sqrt(M))*Q(Math.sqrt(3*g/(M-1)))}
+function renderAdapt(){
+ const snr=+$("adaptSNR").value,target=+$("target").value;const values=MODS.map(m=>({...m,ber:predict(m.m,snr)}));const valid=values.filter(m=>m.ber<=target);const selection=valid.length?valid[valid.length-1]:null;
+ $("adaptSNRLabel").textContent=snr.toFixed(1)+" dB";$("adaptEvm").textContent=(100*Math.pow(10,-snr/20)).toFixed(2)+"%";
+ $("decision").textContent=selection?selection.name+" selected":"No eligible modulation";$("decision").classList.toggle("no",!selection);
+ $("rate").textContent=(selection?Math.log2(selection.m):0)+" Mbps";
+ $("adaptTable").innerHTML=values.map(m=>'<tr class="'+(selection?.m===m.m?"selected":"")+'"><td>'+m.name+'</td><td>'+(m.ber<1e-12?"< 1e−12":m.ber.toExponential(3))+'</td><td>'+(selection?.m===m.m?"Selected":m.ber<=target?"Eligible":"Fails")+'</td></tr>').join("");
+}
+$("modulation").addEventListener("change",live);$("snr").addEventListener("input",live);$("resample").addEventListener("click",()=>{liveSeed++;live()});
+$("berFilters").addEventListener("change",renderBer);$("inspectEb").addEventListener("input",renderBer);
+$("adaptSNR").addEventListener("input",renderAdapt);$("target").addEventListener("change",renderAdapt);
+live();renderBer();renderAdapt();
+</script></body></html>
