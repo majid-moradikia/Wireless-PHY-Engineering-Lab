@@ -44,7 +44,11 @@ class DocumentationTests(unittest.TestCase):
                 if not target.startswith(("https://","http://","#")):
                     self.assertTrue((p.parent/unquote(target.split("#")[0])).exists(),(p,target))
     def test_guide(self):
-        h=Parser();h.feed((D/"technical-guide.html").read_text())
+        html=(D/"technical-guide.html").read_text()
+        h=Parser();h.feed(html)
+        for code in re.findall(r"<pre\b.*?</pre>",html,re.S):
+            self.assertNotRegex(code,r"\{#(?:overview|section-2-|interview-review)")
+        self.assertNotIn("<merror",html.lower())
         self.assertEqual(h.math,sum(len(MATH.findall(prose(p))) for p in MD))
         self.assertTrue(h.images)
         self.assertTrue(all(x.startswith("data:image/") for x in h.images))
