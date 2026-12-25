@@ -1,5 +1,4 @@
-# Exact direct dependency versions used to produce the committed benchmark.
-# Python 3.12.16
+# Environment used to regenerate the reviewed benchmark (Python 3.12).
 numpy==2.3.5
 scipy==1.17.0
 matplotlib==3.10.8
