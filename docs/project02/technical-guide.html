@@ -99,12 +99,12 @@ a{color:var(--ink);text-underline-offset:.18em}a:focus-visible{outline:2px solid
 table{width:100%;border-collapse:collapse;font-size:.91rem;margin:1.2rem 0;overflow-wrap:anywhere}
 th{text-align:left;background:#eaf0f4;font-weight:600}td,th{padding:.65rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
 pre{background:#eff3f6!important;border:1px solid var(--line);border-radius:6px;padding:1rem;overflow-x:auto;font-size:.87rem;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.91em}p code,li code{color:#174367;background:#eef2f5;padding:.1em .3em;border-radius:3px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.91em}p code,li code{color:#174367;background:#eef2f5;padding:.1em .3em;border-radius:3px;overflow-wrap:anywhere;word-break:break-word;white-space:normal}
 figure{margin:1.4rem 0;text-align:center}img{max-width:100%;height:auto}figcaption{color:var(--muted);font-size:.88rem}
 p:has(>math[display=block]){overflow-x:auto;padding:.35rem 0;margin:1rem 0}
 math[display=block]{display:block;margin:.25rem auto;max-width:none}
 blockquote{border-left:3px solid #b86f1e;padding:.2rem 1rem;margin-left:0}
-@media(max-width:640px){body{padding:1.5rem 1.1rem;font-size:14px}table{display:block;overflow-x:auto}h2{font-size:1.45rem}}
+@media(max-width:640px){body{padding:1.5rem 1.1rem;font-size:14px}table{display:block;overflow-x:auto}h2{font-size:1.45rem}p,li{overflow-wrap:anywhere}p:has(>math),li:has(>math){overflow-x:auto;max-width:100%}div.sourceCode,pre{overflow-x:auto;max-width:100%}}
 </style>
 </head>
 <body>
@@ -271,8 +271,8 @@ notebooks
 <h3 id="reproduce-from-the-extracted-repository-root">Reproduce from the
 extracted repository root</h3>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> venv .venv</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">## macOS/Linux: source .venv/bin/activate {#overview}</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">## Windows: .venv\Scripts\activate {#overview}</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS/Linux: source .venv/bin/activate</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows: .venv\Scripts\activate</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> unittest discover <span class="at">-s</span> tests <span class="at">-v</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> projects.project02_rf_link_budget.run_experiments</span>
@@ -347,9 +347,9 @@ output</h3>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>eirp <span class="op">=</span> eirp_dbm(<span class="dv">20</span>, <span class="dv">3</span>, <span class="dv">1</span>)</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(tx, <span class="dv">3</span>), eirp, <span class="bu">round</span>(dbm_to_w(eirp), <span class="dv">5</span>))</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">## 0.1 22.0 0.15849 {#section-2-1}</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 0.1 22.0 0.15849</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(w_to_dbm(<span class="fl">0.2</span>), <span class="dv">3</span>))</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">## 23.01 {#section-2-1}</span></span></code></pre></div>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 23.01</span></span></code></pre></div>
 <p>The conversion uses 10 log for power; 20 log applies to amplitude
 ratios when impedance/normalization makes power proportional to squared
 amplitude. EIRP is an equivalent directional power description, not
@@ -964,12 +964,12 @@ and different BER because the decision region geometry differs.</p>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>link <span class="op">=</span> link_state(<span class="dv">100</span>)</span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> simulate(<span class="dv">64</span>, link, n_symbols<span class="op">=</span><span class="dv">200_000</span>, seed<span class="op">=</span><span class="dv">2026</span>)</span>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result[<span class="st">&quot;errors&quot;</span>], <span class="bu">round</span>(result[<span class="st">&quot;ber&quot;</span>], <span class="dv">7</span>))</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">## 2305 0.0019208 {#section-2-8}</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 2305 0.0019208</span></span>
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(result[<span class="st">&quot;ber_theory&quot;</span>], <span class="dv">7</span>))</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co">## 0.0018868 {#section-2-8}</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 0.0018868</span></span>
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> run_adaptive(<span class="dv">100</span>)</span>
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(best[<span class="st">&quot;mode&quot;</span>], best[<span class="st">&quot;rate_mbps&quot;</span>], best[<span class="st">&quot;errors&quot;</span>])</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co">## QPSK 20.0 0 {#section-2-8}</span></span></code></pre></div>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co"># QPSK 20.0 0</span></span></code></pre></div>
 <p>Inside <code>simulate</code>, <code>modulate</code> produces
 unit-average-energy complex symbols; <code>sqrt(er)*x</code> maps to
 physical received energy; the existing <code>add_awgn</code> generates
