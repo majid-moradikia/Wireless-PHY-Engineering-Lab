@@ -8,18 +8,9 @@ A progressive, simulation-based engineering framework for wireless PHY systems. 
 
 An integrated coherent, uncoded **symbol-level complex-baseband modem** for BPSK, QPSK, 16-QAM and 64-QAM. The receiver supports both hard detection and soft bit likelihoods. Analytical BER, calibrated AWGN, EVM, threshold adaptation and controlled faults establish the performance baseline.
 
-```mermaid
-flowchart LR
-    A[Bits] --> B[Mapper]
-    B --> C[Channel / AWGN]
-    C --> D[ML / slicer]
-    D --> E[Bits / LLR]
-    F[Received power / NF / bandwidth] --> G[SNR and adaptation]
-    G --> B
-    B -. Reference .-> H[BER / EVM / validation]
-    C -. Received symbols .-> H
-    E -. Recovered bits .-> H
-```
+![Modem architecture: RF conditions drive modulation selection; the mapper, AWGN channel and receiver form the signal chain; known references and observations support validation.](projects/project01_digital_modulation/results/modem_architecture.png)
+
+Solid arrows carry the signal or control flow. Dashed arrows supply the known bits, transmitted and received symbols, and detected bits to validation only.
 
 | Engineering investigation | Result |
 |---|---|
@@ -33,10 +24,10 @@ flowchart LR
 **Choose an entry point**
 
 - [Technical project (eight sections)](projects/project01_digital_modulation/README.md) — formulas, algorithms, Python examples and engineering interpretation. [Open the technical guide on GitHub Pages](https://majid-moradikia.github.io/Wireless-PHY-Engineering-Lab/technical-guide.html).
-- [Launch the interactive PHY lab](https://majid-moradikia.github.io/Wireless-PHY-Engineering-Lab/) — GitHub Pages. [Offline HTML](docs/index.html).
+- [Launch the interactive PHY lab](https://majid-moradikia.github.io/Wireless-PHY-Engineering-Lab/) — GitHub Pages. [Offline HTML source](docs/index.html).
 - [Interview review](projects/project01_digital_modulation/interview_review.md) — concise reference, validation reasoning and diagnostic questions.
 - [Experimental notebooks](projects/project01_digital_modulation/notebooks/README.md) — optional runnable investigations.
-- [Download the complete Project 01 release](https://github.com/majid-moradikia/Wireless-PHY-Engineering-Lab/blob/main/Project_01_release.zip).
+- [Complete Project 01 release ZIP (open file page and download)](https://github.com/majid-moradikia/Wireless-PHY-Engineering-Lab/blob/main/Project_01_release.zip).
 - [Reproducible results](projects/project01_digital_modulation/results/) and [shared implementation](shared_phy/).
 
 ## Run and reproduce

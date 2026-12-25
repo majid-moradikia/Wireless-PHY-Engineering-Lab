@@ -21,7 +21,7 @@ $$
 The generic ML detector compares all $M$ reference points. For rectangular QAM the cost separates:
 
 $$
-|y-a|^2=(\operatorname{Re}y-I_a)^2+(\operatorname{Im}y-Q_a)^2.
+|y-a|^2=(\mathrm{Re}y-I_a)^2+(\mathrm{Im}y-Q_a)^2.
 $$
 
 The same solution can be obtained with two nearest-level decisions, reducing comparison counts from $M$ to approximately $2\sqrt M$ in a straightforward implementation. A direct threshold slicer can reduce operations further.
@@ -49,7 +49,7 @@ These define the mathematical sign convention; reversing the convention is accep
 With BPSK's $0\mapsto+\sqrt{E_s}$ mapping,
 
 $$
-L=\frac{4\sqrt{E_s}\operatorname{Re}(y)}{N_0}.
+L=\frac{4\sqrt{E_s}\mathrm{Re}(y)}{N_0}.
 $$
 
 The receiver's soft confidence grows when the observation moves away from the decision boundary and when the noise variance decreases.

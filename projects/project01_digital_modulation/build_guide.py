@@ -26,7 +26,8 @@ th{text-align:left;background:#eaf0f4;font-weight:600}td,th{padding:.65rem .75re
 pre{background:#eff3f6!important;border:1px solid var(--line);border-radius:6px;padding:1rem;overflow-x:auto;font-size:.87rem;line-height:1.5}
 code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.91em}p code,li code{color:#174367;background:#eef2f5;padding:.1em .3em;border-radius:3px}
 figure{margin:1.4rem 0;text-align:center}img{max-width:100%;height:auto}figcaption{color:var(--muted);font-size:.88rem}
-math[display=block]{display:block;overflow-x:auto;margin:1.1rem auto;max-width:100%}
+p:has(>math[display=block]){overflow-x:auto;padding:.35rem 0;margin:1rem 0}
+math[display=block]{display:block;margin:.25rem auto;max-width:none}
 blockquote{border-left:3px solid #b86f1e;padding:.2rem 1rem;margin-left:0}
 @media(max-width:640px){body{padding:1.5rem 1.1rem;font-size:14px}table{display:block;overflow-x:auto}h2{font-size:1.45rem}}
 """
@@ -44,6 +45,8 @@ def transform(p):
     raw="\n".join(lines)
     def link(m):
         image,label,target=m.groups()
+        if target == "https://majid-moradikia.github.io/Wireless-PHY-Engineering-Lab/":
+            return f'[{label}](index.html)'
         if target.startswith(("https://","http://","#","mailto:")):
             return m.group()
         full=(p.parent/target).resolve()

@@ -6,10 +6,10 @@
 
 At fixed symbol rate, received average symbol energy and noise variance, how should a modem select its highest feasible modulation? How does imperfect SNR estimation affect a threshold policy?
 
-For the available constellation set $\mathcal M=\{2,4,16,64\}$, an uncoded rate-constrained policy solves
+For the available constellation set $\mathcal M=\lbrace 2,4,16,64\rbrace$, an uncoded rate-constrained policy solves
 
 $$
-M^*(\gamma_s)=\underset{M\in\mathcal M}{\arg\max}\; R_s\log_2 M,
+M^*(\gamma_s)=\underset{M\in\mathcal M}{\arg\max}\quad R_s\log_2 M,
 \qquad
 P_b(M,\gamma_s)\le P_{\mathrm{target}}.
 $$

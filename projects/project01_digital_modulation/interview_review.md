@@ -1,6 +1,6 @@
 # Technical interview review | Project 01
 
-[Project overview](README.md) · [Interactive laboratory](../../docs/index.html)
+[Project overview](README.md) · [Interactive laboratory](https://majid-moradikia.github.io/Wireless-PHY-Engineering-Lab/)
 
 ## Formula reference
 

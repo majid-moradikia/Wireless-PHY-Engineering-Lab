@@ -6,7 +6,7 @@
 
 How do additional constellation points increase raw rate, and why do they change error performance at a fixed average symbol energy?
 
-For square $M$-QAM, $M\in\{4,16,64\}$, define $L=\sqrt M$ levels per axis and $k=\log_2 M$ bits per symbol. QPSK is the normalized four-point case. Split each bit group into two $k/2$-bit labels, one for the real axis and one for the imaginary axis. With Gray assignment, consecutive amplitude levels differ in exactly one label bit.
+For square $M$-QAM, $M\in\lbrace 4,16,64\rbrace$, define $L=\sqrt M$ levels per axis and $k=\log_2 M$ bits per symbol. QPSK is the normalized four-point case. Split each bit group into two $k/2$-bit labels, one for the real axis and one for the imaginary axis. With Gray assignment, consecutive amplitude levels differ in exactly one label bit.
 
 A valid descending 16-QAM amplitude labeling is:
 
@@ -21,7 +21,7 @@ The implementation's lookup is indexed by binary label value, not physical ampli
 
 ## Normalization
 
-The unnormalized odd-integer levels are $\{-(L-1),-(L-3),\ldots,L-1\}$. Their mean square is
+The unnormalized odd-integer levels are $\lbrace -(L-1),-(L-3),\ldots,L-1\rbrace$. Their mean square is
 
 $$
 \frac{1}{L}\sum_i a_i^2=\frac{L^2-1}{3}.
