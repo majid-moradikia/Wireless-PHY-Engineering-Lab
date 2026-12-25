@@ -1,0 +1,42 @@
+[
+  {
+    "notebook": "01_multipath_cir_cfr.ipynb",
+    "code_cells": 3,
+    "figures": 1
+  },
+  {
+    "notebook": "02_power_delay_profile.ipynb",
+    "code_cells": 3,
+    "figures": 1
+  },
+  {
+    "notebook": "03_coherence_bandwidth.ipynb",
+    "code_cells": 3,
+    "figures": 2
+  },
+  {
+    "notebook": "04_shadowing.ipynb",
+    "code_cells": 3,
+    "figures": 2
+  },
+  {
+    "notebook": "05_small_scale_fading.ipynb",
+    "code_cells": 3,
+    "figures": 1
+  },
+  {
+    "notebook": "06_doppler_coherence_time.ipynb",
+    "code_cells": 3,
+    "figures": 2
+  },
+  {
+    "notebook": "07_ber_outage_diversity.ipynb",
+    "code_cells": 3,
+    "figures": 1
+  },
+  {
+    "notebook": "08_end_to_end_simulator.ipynb",
+    "code_cells": 5,
+    "figures": 3
+  }
+]

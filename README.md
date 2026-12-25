@@ -48,6 +48,24 @@ An integrated RF-to-modem simulation: physical received power, thermal noise, re
 - [Read the three executed notebooks on GitHub Pages](https://majid-moradikia.github.io/Wireless-PHY-Engineering-Lab/project02/notebooks.html) (code, equations and saved outputs; run the .ipynb source locally).
 - [Complete Project 02 release ZIP (open file page and download)](https://github.com/majid-moradikia/Wireless-PHY-Engineering-Lab/blob/main/Project_02_release.zip).
 
+## Project 03 — Wireless channel modeling and end-to-end simulation
+
+From a physical RF link budget to a complex-baseband QPSK receiver: multipath, delay spread and coherence bandwidth; shadowing and small-scale fading; Doppler and CSI aging; outage, diversity, ISI and equalization.
+
+| Investigation | Result |
+|---|---|
+| Reference link (100 m) | −77.05 dBm median received power; 18.91 dB nominal Eb/N0 |
+| Availability and diversity | Rayleigh with 6 dB common shadowing: 11.81% outage; two independent MRC branches with fixed total available mean SNR: 5.95% outage |
+| Frequency-selective stress case | Linear MMSE equalization reduces RMS EVM from 86.1% to 12.6% |
+| CSI aging | At 15 m/s and 1 ms CSI age, analytical BER increases from 0.00318 (current CSI) to 0.117 (stale phase), confirmed by Monte Carlo |
+
+All results are analytical or simulated under the documented assumptions.
+
+- [Project overview and eight step-by-step notebooks](projects/project03_wireless_channel_modeling/README.md).
+- [GitHub Pages overview](https://majid-moradikia.github.io/Wireless-PHY-Engineering-Lab/project03/) · [technical guide with equations, Python and executed notebook results](https://majid-moradikia.github.io/Wireless-PHY-Engineering-Lab/project03/guide.html) · [interactive channel laboratory](https://majid-moradikia.github.io/Wireless-PHY-Engineering-Lab/project03/lab.html).
+- [Python implementation](projects/project03_wireless_channel_modeling/src/) · [tests](projects/project03_wireless_channel_modeling/tests/) · [reproducible results](projects/project03_wireless_channel_modeling/results/).
+- [Complete Project 03 release ZIP (open file page and download)](https://github.com/majid-moradikia/Wireless-PHY-Engineering-Lab/blob/main/Project_03_release.zip).
+
 ## Run and reproduce
 
 From the extracted repository root:
@@ -68,7 +86,17 @@ python -m projects.project02_rf_link_budget.build_guide
 python -m projects.project02_rf_link_budget.build_notebook_pages
 ```
 
-To reproduce the recorded numerical results, use Python 3.12 and `requirements-repro.txt`. The general requirements support compatible versions; Monte Carlo values and rendering can vary across platforms. The benchmark uses independent seeds for separate configurations, and paired realizations only where intentionally comparing controlled faults. Zero-error observations are not zero true BER.
+Project 03 is a self-contained project. Run its tests and notebooks from its own directory:
+
+```bash
+cd projects/project03_wireless_channel_modeling
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python tools/execute_notebooks.py
+jupyter notebook
+```
+
+For Projects 01 and 02, to reproduce the recorded numerical results, use Python 3.12 and `requirements-repro.txt`. The general requirements support compatible versions; Monte Carlo values and rendering can vary across platforms. The benchmark uses independent seeds for separate configurations, and paired realizations only where intentionally comparing controlled faults. Zero-error observations are not zero true BER.
 
 Open `docs/index.html` in a browser; no backend, network connection or Jupyter installation is required. The reading edition is `docs/technical-guide.html`; rebuild it from Markdown with `python -m projects.project01_digital_modulation.build_guide` if Pandoc is installed. To run the optional notebooks, install `requirements-notebooks.txt`.
 
@@ -78,7 +106,7 @@ Open `docs/index.html` in a browser; no backend, network connection or Jupyter i
 |---|---|
 | **01 — Digital modem** | Complex symbol mapping, AWGN, ML/LLR, BER/EVM, adaptation and integration |
 | **02 — RF link budget** | EIRP, path loss, receiver NF, sensitivity, link margin and coverage |
-| 03 — Wireless channel | Multipath, Rayleigh/Rician, delay and Doppler characterization |
+| **03 — Wireless channel** | Multipath, Rayleigh/Rician, delay and Doppler characterization |
 | 04 — Waveform and sampling | Pulse shaping, matched filter, ISI and sampled waveform |
 | 05 — OFDM | FFT/IFFT, cyclic prefix, resource grid, PAPR |
 | 06 — Synchronization | Timing, CFO, sampling offsets, ICI |
@@ -90,4 +118,4 @@ Open `docs/index.html` in a browser; no backend, network connection or Jupyter i
 | 12 — Link adaptation | MCS, BLER, reliability and throughput |
 | 13 — Integrated PHY | End-to-end waveform system and validation |
 
-Projects 01 and 02 are implemented in this release. No RF hardware measurements or wireless-standard conformance claims are made. No separate reuse license has been granted. Symbol-level ideal synchronization, independent complex AWGN, uniform uncoded bits and reference-symbol energy normalization are deliberate assumptions. Packet and PHY overhead are excluded from the raw-rate calculations.
+Projects 01, 02 and 03 are implemented in this release. No RF hardware measurements or wireless-standard conformance claims are made. No separate reuse license has been granted. Symbol-level ideal synchronization, independent complex AWGN, uniform uncoded bits and reference-symbol energy normalization are deliberate assumptions. Packet and PHY overhead are excluded from the raw-rate calculations.
