@@ -1,0 +1,22 @@
+digraph Modem {
+  graph [bgcolor="#ffffff", fontname="DejaVu Sans", rankdir=TB, nodesep=0.34, ranksep=0.63, pad=0.3, splines=polyline, dpi=180];
+  node [shape=box, style="filled,rounded", fillcolor="#edf4f9", color="#52748c", fontname="DejaVu Sans", fontcolor="#172638", fontsize=11, penwidth=1.3, margin="0.18,0.13"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#43657c", fontcolor="#36556b", arrowsize=0.65, penwidth=1.3];
+  RF [label="RF conditions\nReceived power · NF · bandwidth", fillcolor="#e5f2ed", color="#407867"];
+  SNR [label="Symbol SNR\n+ adaptation", fillcolor="#e5f2ed", color="#407867"];
+  Bits [label="Information\nbits"];
+  Map [label="Gray mapper\nBPSK / QAM"];
+  Chan [label="Complex AWGN\n+ controlled faults"];
+  Rx [label="ML / slicer\nSoft bit LLR"];
+  Out [label="Recovered\nbits"];
+  V [label="Performance validation\nAnalytical BER · measured BER / EVM", fillcolor="#fbf2e3", color="#a57635"];
+  {rank=same; RF; SNR}
+  {rank=same; Bits; Map; Chan; Rx; Out}
+  RF -> SNR;
+  SNR -> Map [label="Modulation"];
+  Bits -> Map -> Chan -> Rx -> Out;
+  Bits -> V [style=dashed];
+  Map -> V [style=dashed];
+  Chan -> V [style=dashed];
+  Out -> V [style=dashed];
+}
