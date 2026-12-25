@@ -1,18 +1,20 @@
-"""Build self-contained browser demo from generated benchmark data."""
-from pathlib import Path
+"""Embed generated numerical results into the single-file static lab."""
 import json
+from pathlib import Path
+root = Path(__file__).resolve().parent
+template = root / "demo_template.html"
+target = root.parent.parent / "docs" / "index.html"
+TOKEN = "__EMBED_RESULTS_JSON__"
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+def build():
+    results = json.loads((root/"results/results.json").read_text(encoding="utf-8"))
+    raw = template.read_text(encoding="utf-8")
+    # Only one placeholder is allowed; escaping closing script prevents HTML injection.
+    if raw.count(TOKEN) != 1:
+        raise ValueError("Expected exactly one result placeholder")
+    data=json.dumps(results,separators=(",",":"),allow_nan=False).replace("</","<\\/")
+    target.write_text(raw.replace(TOKEN,data),encoding="utf-8")
+    print(target)
 
-def main():
-    data=json.loads((HERE/"results/results.json").read_text())
-    template=(HERE/"demo_template.html").read_text()
-    html=template.replace("__RESULTS_JSON__",json.dumps(data,separators=(",",":"),allow_nan=False))
-    out=ROOT/"docs/index.html"
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(html)
-    print(out)
-
-if __name__=="__main__":
-    main()
+if __name__ == "__main__":
+    build()

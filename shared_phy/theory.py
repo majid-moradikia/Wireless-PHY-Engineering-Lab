@@ -1,66 +1,67 @@
-"""Analytical AWGN BER: exact BPSK/QPSK and transition-based square QAM."""
+"""Analytical uncoded coherent AWGN BER and SER references."""
 import numpy as np
-from scipy.special import erfc, ndtr
-from scipy.optimize import brentq
-from .modem import LEVELS, MODULATIONS, bits_per_symbol, normalization
+from scipy.special import ndtr
+from .modem import bits_per_symbol, gray_levels, normalization
 
 
 def Q(x):
-    return 0.5 * erfc(np.asarray(x) / np.sqrt(2))
+    return ndtr(-np.asarray(x))
 
 
-def ber_approx(M, EsN0_db):
-    """Nearest-neighbor Gray-QAM approximation; exact for BPSK/QPSK."""
+def ber_bpsk(ebn0_db):
+    return Q(np.sqrt(2 * 10.0**(np.asarray(ebn0_db)/10)))
+
+
+def ber_qam_approx(M, ebn0_db):
     k = bits_per_symbol(M)
-    gamma = 10 ** (np.asarray(EsN0_db) / 10)
     if M == 2:
-        return Q(np.sqrt(2 * gamma))
-    if M == 4:
-        return Q(np.sqrt(gamma))
-    return (4 / k) * (1 - 1 / np.sqrt(M)) * Q(np.sqrt(3 * gamma / (M - 1)))
+        return ber_bpsk(ebn0_db)
+    g = 10.0**(np.asarray(ebn0_db)/10)
+    return 4/k*(1-1/np.sqrt(M))*Q(np.sqrt(3*k*g/(M-1)))
 
 
-def ber_reference(M, EsN0_db):
-    """Exact average hard-decision BER for equally likely symbols.
-
-    For square QAM integrate the 1-D Gaussian density over every decision
-    interval. Weight transition probabilities by Hamming distance.
-    Symmetric independent I/Q give the same per-bit BER on either axis.
-    """
+def _qam_exact_scalar(M, ebn0_db):
     k = bits_per_symbol(M)
     if M in (2, 4):
-        return float(ber_approx(M, EsN0_db))
+        return float(ber_bpsk(ebn0_db))
     p = k // 2
-    order = np.argsort(LEVELS[M])
-    a = LEVELS[M][order] / normalization(M)
-    boundaries = np.r_[-np.inf, (a[:-1] + a[1:]) / 2, np.inf]
-    sigma = np.sqrt(10 ** (-float(EsN0_db) / 10) / 2)
-    total = 0.0
-    for i, s in enumerate(a):
-        for j in range(len(a)):
-            if i == j:
-                continue
-            lo = (boundaries[j] - s) / sigma
-            hi = (boundaries[j + 1] - s) / sigma
-            # Complementary CDF avoids cancellation in the positive tail.
-            prob = ndtr(-lo) - ndtr(-hi) if lo >= 0 else ndtr(hi) - ndtr(lo)
-            h = int(int(order[i]) ^ int(order[j])).bit_count()
-            total += prob * h
-    return float(total / (len(a) * p))
+    L = int(np.sqrt(M))
+    levels = gray_levels(M) / normalization(M)
+    order = np.argsort(levels)
+    a = levels[order]
+    labels = (order[:, None] >> np.arange(p-1,-1,-1)) & 1
+    edges = np.r_[-np.inf, (a[:-1]+a[1:])/2, np.inf]
+    sigma = np.sqrt(1/(2*k*10.0**(ebn0_db/10)))
+    lower = (edges[:-1][None,:]-a[:,None])/sigma
+    upper = (edges[1:][None,:]-a[:,None])/sigma
+    P = np.where(lower>=0, ndtr(-lower)-ndtr(-upper), ndtr(upper)-ndtr(lower))
+    H = np.count_nonzero(labels[:,None,:]!=labels[None,:,:],axis=2)
+    return float(np.sum(H*P)/(L*p))
 
 
-def required_esn0(M, target_ber, exact=False):
-    """Threshold in dB for a practical uncoded BER target (0, 0.1]."""
+def ber_qam_exact(M, ebn0_db):
+    """Exact BER from one-axis Gray transition matrix, including long jumps."""
     bits_per_symbol(M)
-    if not 0 < target_ber <= 0.1:
-        raise ValueError("target BER must lie in (0, 0.1]")
-    f = ber_reference if exact else ber_approx
-    return float(brentq(lambda x: f(M, x) - target_ber, -20, 80))
+    x = np.asarray(ebn0_db)
+    if not np.all(np.isfinite(x)):
+        raise ValueError("SNR must be finite")
+    if x.ndim == 0:
+        return _qam_exact_scalar(M, float(x))
+    return np.array([_qam_exact_scalar(M,float(t)) for t in x.ravel()]).reshape(x.shape)
 
 
-def select_modulation(EsN0_db, target_ber=1e-3, exact=False):
-    """Highest bits/symbol satisfying predicted BER; None if no choice."""
-    if not 0 < target_ber <= 0.1:
-        raise ValueError("target BER must lie in (0, 0.1]")
-    f = ber_reference if exact else ber_approx
-    return max((M for M in MODULATIONS if f(M, EsN0_db) <= target_ber), default=None)
+def theoretical_ber_ebn0(M, ebn0_db):
+    return ber_qam_exact(M, ebn0_db)
+
+
+def theoretical_ber_esn0(M, esn0_db):
+    return theoretical_ber_ebn0(M, np.asarray(esn0_db)-10*np.log10(bits_per_symbol(M)))
+
+
+def symbol_error_rate(M, esn0_db):
+    bits_per_symbol(M)
+    g = 10.0**(np.asarray(esn0_db)/10)
+    if M == 2:
+        return Q(np.sqrt(2*g))
+    p_axis = 2*(1-1/np.sqrt(M))*Q(np.sqrt(3*g/(M-1)))
+    return p_axis*(2-p_axis)

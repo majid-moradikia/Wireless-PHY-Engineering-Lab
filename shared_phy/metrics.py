@@ -1,31 +1,69 @@
-"""Bit errors and reference-normalized RMS error vector magnitude."""
+"""Reference-based signal/bit metrics; statistical units are explicit."""
 import numpy as np
+from scipy.stats import beta
+from .modem import bits_per_symbol
 
 
-def _aligned(tx, rx):
-    a, b = np.asarray(tx), np.asarray(rx)
-    if a.shape != b.shape or a.ndim != 1 or a.size == 0:
-        raise ValueError("nonempty aligned one-dimensional arrays are required")
-    if not np.all(np.isfinite(a)) or not np.all(np.isfinite(b)):
-        raise ValueError("arrays must contain finite values")
-    return a, b
+def calculate_ber(tx_bits, rx_bits):
+    x, y = np.asarray(tx_bits), np.asarray(rx_bits)
+    if x.shape != y.shape or x.size == 0:
+        raise ValueError("Bit arrays must be nonempty and equal in shape")
+    if not np.all(np.isin(x,[0,1])) or not np.all(np.isin(y,[0,1])):
+        raise ValueError("Expected binary arrays")
+    return float(np.mean(x != y))
 
 
-def ber(tx_bits, rx_bits):
-    a, b = _aligned(tx_bits, rx_bits)
-    if not np.all((a == 0) | (a == 1)) or not np.all((b == 0) | (b == 1)):
-        raise ValueError("BER expects bit arrays")
-    errors = int(np.count_nonzero(a != b))
-    return {"errors": errors, "n_bits": a.size, "ber": errors / a.size}
+def _pair(tx, rx):
+    x,y=np.asarray(tx,complex),np.asarray(rx,complex)
+    if x.shape!=y.shape or x.ndim!=1 or x.size==0 or not np.all(np.isfinite(x)) or not np.all(np.isfinite(y)):
+        raise ValueError("Reference and received symbols must be finite nonempty equal 1-D vectors")
+    den=np.vdot(x,x).real
+    if den<=0: raise ValueError("Reference energy must be positive")
+    return x,y,den
 
 
-def evm(tx, rx):
-    s, y = _aligned(tx, rx)
-    ref = float(np.mean(np.abs(s) ** 2))
-    if ref <= 0:
-        raise ValueError("reference energy must be positive")
-    error = float(np.mean(np.abs(y - s) ** 2))
-    rms = np.sqrt(error / ref)
-    return {"evm_linear": float(rms), "evm_percent": float(100 * rms),
-            "evm_db": float(20 * np.log10(rms)) if rms > 0 else -np.inf,
-            "reference_energy": ref, "error_energy": error}
+def evm_rms(tx, rx):
+    x,y,den=_pair(tx,rx)
+    e=y-x
+    return float(np.sqrt(np.vdot(e,e).real/den))
+
+
+def evm_to_snr(evm):
+    if not np.isfinite(evm) or evm<0: raise ValueError("EVM must be finite and nonnegative")
+    return np.inf if evm == 0 else float(-20*np.log10(evm))
+
+
+def estimate_complex_gain(tx, rx):
+    x,y,den=_pair(tx,rx)
+    return np.vdot(x,y)/den
+
+
+def ber_standard_error(h, M):
+    """One independent sampling unit per symbol; within-symbol errors may correlate."""
+    h=np.asarray(h)
+    k=bits_per_symbol(M)
+    if h.ndim!=1 or h.size<2 or not np.all(np.isfinite(h)) or not np.all((h>=0)&(h<=k)&(h==np.floor(h))):
+        raise ValueError("Expected at least two integer per-symbol error counts")
+    return float(np.std(h/k,ddof=1)/np.sqrt(h.size))
+
+
+def zero_error_upper(n, alpha=.05):
+    """Exact one-sided upper bound for zero events in n independent trials."""
+    if not isinstance(n,(int,np.integer)) or n<1 or not 0<alpha<1:
+        raise ValueError("Invalid trial count or significance")
+    return float(-np.expm1(np.log(alpha)/n))
+
+
+def bit_error_interval_exact(errors, n, alpha=.05):
+    """Two-sided Clopper–Pearson interval for independent Bernoulli bit errors.
+
+    Zero counts use the separately reported one-sided bound in the BER sweep.
+    Both boundary cases are supported here for general binomial use.
+    """
+    if (not isinstance(n, (int, np.integer)) or n < 1
+            or not isinstance(errors, (int, np.integer)) or not 0 <= errors <= n
+            or not 0 < alpha < 1):
+        raise ValueError("Invalid count, trial count or significance")
+    low = beta.ppf(alpha / 2, errors, n - errors + 1) if errors else 0.
+    high = beta.ppf(1 - alpha / 2, errors + 1, n - errors) if errors < n else 1.
+    return float(low), float(high)

@@ -1,5 +1,5 @@
 __pycache__/
 *.py[cod]
 .venv/
+.ipynb_checkpoints/
 .pytest_cache/
-.DS_Store
