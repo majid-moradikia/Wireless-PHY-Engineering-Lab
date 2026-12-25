@@ -30,6 +30,24 @@ Solid arrows carry the signal or control flow. Dashed arrows supply the known bi
 - [Complete Project 01 release ZIP (open file page and download)](https://github.com/majid-moradikia/Wireless-PHY-Engineering-Lab/blob/main/Project_01_release.zip).
 - [Reproducible results](projects/project01_digital_modulation/results/) and [shared implementation](shared_phy/).
 
+## Project 02 — RF link budget, receiver sensitivity and coverage
+
+An integrated RF-to-modem simulation: physical received power, thermal noise, receiver NF, exact BER thresholds, deterministic link reserve and distance-dependent mode selection.
+
+![Adaptive PHY rate and available Es/N0 versus distance.](projects/project02_rf_link_budget/results/adaptive_rate.png)
+
+| Investigation | Result |
+|---|---|
+| Reference link (100 m) | −77.05 dBm received power; 21.92 dB symbol SNR; 8.01% ideal EVM |
+| Rate / coverage design | Original 40 Mbps 16-QAM architecture misses 10 dB reserve by 4.62 dB; QPSK at 20 Mbaud needs 0.89 dB more link budget and 25 MHz nominal bandwidth |
+| End-to-end validation | 36 recorded Monte Carlo trials, 23.4 million bit transmissions across paired trial instances; sensitivity-boundary BER 0.000979–0.001030 vs target 0.001 |
+
+- [Technical project, eight sections](projects/project02_rf_link_budget/README.md).
+- [Launch the interactive RF laboratory on GitHub Pages](https://majid-moradikia.github.io/Wireless-PHY-Engineering-Lab/project02/) · [technical guide](https://majid-moradikia.github.io/Wireless-PHY-Engineering-Lab/project02/technical-guide.html) · [offline HTML source](docs/project02/index.html).
+- [Three focused notebooks](projects/project02_rf_link_budget/notebooks/README.md), [interview reference](projects/project02_rf_link_budget/interview_review.md) and [reproducible results](projects/project02_rf_link_budget/results/).
+- [Read the three executed notebooks on GitHub Pages](https://majid-moradikia.github.io/Wireless-PHY-Engineering-Lab/project02/notebooks.html) (code, equations and saved outputs; run the .ipynb source locally).
+- [Complete Project 02 release ZIP (open file page and download)](https://github.com/majid-moradikia/Wireless-PHY-Engineering-Lab/blob/main/Project_02_release.zip).
+
 ## Run and reproduce
 
 From the extracted repository root:
@@ -42,6 +60,12 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python -m projects.project01_digital_modulation.run_experiments
 python -m projects.project01_digital_modulation.build_demo
+python -m projects.project02_rf_link_budget.run_experiments
+python -m projects.project02_rf_link_budget.build_figures
+python -m projects.project02_rf_link_budget.build_lab
+# Optional: rebuild MathML reading editions (requires Pandoc)
+python -m projects.project02_rf_link_budget.build_guide
+python -m projects.project02_rf_link_budget.build_notebook_pages
 ```
 
 To reproduce the recorded numerical results, use Python 3.12 and `requirements-repro.txt`. The general requirements support compatible versions; Monte Carlo values and rendering can vary across platforms. The benchmark uses independent seeds for separate configurations, and paired realizations only where intentionally comparing controlled faults. Zero-error observations are not zero true BER.
@@ -53,7 +77,7 @@ Open `docs/index.html` in a browser; no backend, network connection or Jupyter i
 | Project | Engineering focus |
 |---|---|
 | **01 — Digital modem** | Complex symbol mapping, AWGN, ML/LLR, BER/EVM, adaptation and integration |
-| 02 — RF link budget | EIRP, path loss, receiver NF, sensitivity, link margin and coverage |
+| **02 — RF link budget** | EIRP, path loss, receiver NF, sensitivity, link margin and coverage |
 | 03 — Wireless channel | Multipath, Rayleigh/Rician, delay and Doppler characterization |
 | 04 — Waveform and sampling | Pulse shaping, matched filter, ISI and sampled waveform |
 | 05 — OFDM | FFT/IFFT, cyclic prefix, resource grid, PAPR |
@@ -66,4 +90,4 @@ Open `docs/index.html` in a browser; no backend, network connection or Jupyter i
 | 12 — Link adaptation | MCS, BLER, reliability and throughput |
 | 13 — Integrated PHY | End-to-end waveform system and validation |
 
-Only Project 01 is implemented in this release. No RF hardware measurements or wireless-standard conformance claims are made. No separate reuse license has been granted. Symbol-level ideal synchronization, independent complex AWGN, uniform uncoded bits and reference-symbol energy normalization are deliberate assumptions. Packet and PHY overhead are excluded from the raw-rate calculations.
+Projects 01 and 02 are implemented in this release. No RF hardware measurements or wireless-standard conformance claims are made. No separate reuse license has been granted. Symbol-level ideal synchronization, independent complex AWGN, uniform uncoded bits and reference-symbol energy normalization are deliberate assumptions. Packet and PHY overhead are excluded from the raw-rate calculations.
