@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Offline RF link budget, receiver sensitivity, coverage and end-to-end modem validation laboratory.">
+<title>RF Link Budget &amp; Coverage | Wireless PHY Engineering Lab</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7fa;--paper:#fff;--ink:#152a3a;--muted:#526578;--line:#d9e1e8;--blue:#205a93;--teal:#087f77;--amber:#a96616;--red:#ad4452}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}header{background:#112b42;color:white;padding:34px 24px 30px;border-bottom:4px solid #3572a4}header .inner,main{max-width:1180px;margin:auto}header a{color:#d4eaff}header h1{margin:10px 0 8px;line-height:1.15;font-size:clamp(26px,4vw,38px);letter-spacing:-.6px}header p{max-width:880px;color:#d1e1ee;margin:0 0 15px}header nav{display:flex;gap:18px;flex-wrap:wrap}.brand{font-size:13px;color:#d4eaff}main{padding:22px 22px 50px}h2{font-size:clamp(20px,2.5vw,26px);line-height:1.2;margin:0 0 8px;letter-spacing:-.3px}h3{font-size:16px;margin:0 0 10px}p{margin:0 0 12px}a{color:var(--blue);text-underline-offset:2px}small,.note{color:var(--muted);font-size:13px}.note{margin:9px 0 0}.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.toc a{padding:6px 10px;background:white;border:1px solid var(--line);border-radius:5px;text-decoration:none;font-weight:600;font-size:13px}.section,.scenario{background:white;border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:22px;scroll-margin-top:12px}.scenario{border-top:4px solid var(--blue)}.section .intro{color:var(--muted);max-width:900px}.topline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(174px,1fr));gap:12px 18px}.control{min-width:0}.control label{display:flex;align-items:baseline;justify-content:space-between;font-size:13px;gap:8px;margin-bottom:3px;font-weight:650}.control output{font-variant-numeric:tabular-nums;color:var(--blue);white-space:nowrap}.control input[type=range]{width:100%;accent-color:var(--blue);margin:4px 0}.control select{width:100%;font:inherit;padding:7px;border:1px solid #b9c8d5;border-radius:5px;background:white;color:var(--ink)}button{font:inherit;font-weight:600;padding:8px 13px;border:1px solid #b6c6d3;border-radius:6px;color:var(--ink);background:#fff;cursor:pointer}button:hover{background:#f1f6fa}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #78afe3;outline-offset:2px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px;margin:12px 0}.metric{background:#f4f7fa;border:1px solid #e1e8ee;padding:10px 12px;border-radius:7px;min-width:0}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;line-height:1.25;margin-top:3px;font-size:clamp(17px,2vw,22px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.chart{border:1px solid #e1e7ed;border-radius:7px;padding:10px 9px 4px;min-width:0;background:white;margin:10px 0 8px}.chart svg{width:100%;height:auto;display:block;overflow:visible;font-family:system-ui,sans-serif;color:#526578}.legend{display:flex;flex-wrap:wrap;gap:7px 14px;color:var(--muted);font-size:12px;margin:3px 9px 8px}.swatch{display:inline-block;width:11px;height:3px;vertical-align:middle;margin-right:5px}.table-wrap{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{background:#edf3f7;color:#294253;font-weight:650}tbody tr:nth-child(even){background:#fafcfd}.ok{color:#08765b;font-weight:700}.bad{color:#a83d48;font-weight:700}.formula{background:#f2f6f9;border-left:3px solid #5885b4;padding:11px 14px;border-radius:4px;margin:12px 0;font:15px/1.65 ui-monospace,monospace;overflow-wrap:anywhere}.callout{border-left:3px solid #087f77;background:#eff8f6;padding:12px 15px;margin-top:12px;border-radius:3px}.footer{font-size:13px;color:var(--muted);margin-top:12px}.diagram{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:16px 0}.node{border:1px solid #b9cfdf;border-radius:6px;padding:7px 10px;background:#f0f5fa;font-weight:600;font-size:13px}.arrow{color:var(--muted)}@media(max-width:760px){main{padding:13px 12px 32px}header{padding:24px 16px}.section,.scenario{padding:15px}.split{grid-template-columns:1fr;gap:5px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric strong{font-size:18px}.control label{display:block}.control output{display:block}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.chart{padding:5px 3px 2px}th,td{padding:7px 8px}.toc{gap:5px}.toc a{font-size:12px;padding:5px 8px}}@media(max-width:480px){.chart{overflow-x:auto}.chart svg{min-width:440px}.metric strong{font-size:16px}.chart .legend{min-width:0}}@media(max-width:360px){.controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="inner"><div class="brand">Wireless PHY Systems Engineering Lab · Majid Moradikia</div><h1>Project 02 — RF link budget &amp; coverage</h1><p>From physical received power to validated modem performance. Investigate each component, then design a 40 Mbps / 100 m link with an explicit reliability reserve.</p><nav><a href="../index.html">Project 01</a><a href="technical-guide.html">Technical guide and interview review</a><a href="notebooks.html">Notebook reading editions</a><a href="#scenario">Configure the link</a><a href="#integration">Monte Carlo validation</a></nav></div></header>
+<main><p class="note">On small screens, swipe inside a chart to view all axis labels. Tables can scroll independently.</p>
+<nav class="toc" aria-label="Sections">
+<a href="#power">2.1 Power / EIRP</a><a href="#path">2.2 Propagation</a><a href="#noise">2.3 Thermal noise</a><a href="#snr">2.4 SNR references</a><a href="#sens">2.5 Sensitivity</a><a href="#coverage">2.6 Coverage</a><a href="#tradeoff">2.7 Design decisions</a><a href="#integration">2.8 Integration</a>
+</nav>
+<section class="scenario" id="scenario">
+<div class="topline"><h2>Configure the shared RF scenario</h2><button id="reset" type="button">Reset reference case</button></div>
+<p class="note">Controls update all analytical panels. The recorded Monte Carlo plots in 2.8 are independent of these controls. Temperature = 290 K, reference distance = 1 m, roll-off = 0.25.</p><div class="controls" id="controls"></div>
+<div class="metrics" id="scenario-metrics" aria-live="polite"></div>
+</section>
+<section class="section" id="power">
+<h2>2.1 — Conducted power, gains and EIRP</h2>
+<p class="intro">Set conducted TX power, antenna gain, feeder loss and net RX gain above. EIRP is equivalent directional radiated power, not PA DC power.</p>
+<div class="formula">EIRP (dBm) = TX (dBm) + TX antenna gain (dBi) − TX feeder loss (dB)</div>
+<div class="metrics" id="power-metrics"></div>
+<div class="chart" id="power-chart"></div>
+<p class="note">A 3.01 dB power change doubles watts. Do not sum absolute dBm values to add two physical powers.</p>
+</section>
+<section class="section" id="path">
+<h2>2.2 — Path loss and received power</h2>
+<p class="intro">Reference loss is free space at 1 m; n controls the additional distance-dependent loss. Adjust carrier frequency, distance or n.</p>
+<div class="metrics" id="path-metrics"></div>
+<div class="chart" id="path-chart"></div>
+<p class="note">Three-band comparison assumes equal gains and exponent. The selected receiver distance is marked by the vertical dashed line. Valid modeled distance ≥ 1 m; no fading/penetration measured.</p>
+</section>
+<section class="section" id="noise">
+<h2>2.3 — Thermal noise and receiver noise figure</h2>
+<p class="intro">Compare effective input-referred noise power as receiver measurement bandwidth and NF change.</p>
+<div class="metrics" id="noise-metrics"></div>
+<div class="chart" id="noise-chart"></div>
+<p class="note">NF is after the RX feeder; source and NF reference are both 290 K. Noise measurement bandwidth is independent of nominal signal bandwidth in this ideal, full-signal-capture model.</p>
+</section>
+<section class="section" id="snr">
+<h2>2.4 — From RF SNR to Es/N0 and Eb/N0</h2>
+<div class="control" style="max-width:230px"><label for="inspect-mode">Inspected modulation</label><select id="inspect-mode"><option value="2">BPSK</option><option value="4" selected>QPSK</option><option value="16">16-QAM</option><option value="64">64-QAM</option></select></div>
+<div class="metrics" id="snr-metrics"></div><div class="chart" id="snr-chart"></div>
+<p class="note">Vary noise measurement bandwidth at fixed received power and symbol rate: RF SNR changes, while ideal matched-filter symbol SNR does not.</p>
+</section>
+<section class="section" id="sens">
+<h2>2.5 — Modulation-dependent receiver sensitivity</h2>
+<p class="intro">Theoretical Gray-coded uncoded AWGN thresholds are solved in Python using Project 1’s exact BER model; the selected target reuses the same numeric table. Compare mode-specific sensitivity at the selected NF and symbol rate.</p>
+<div class="chart" id="sens-chart"></div><div class="table-wrap" id="sens-table"></div>
+<p class="note">Ideal model thresholds, not measured PER/BLER or standards sensitivity specifications.</p>
+</section>
+<section class="section" id="coverage">
+<h2>2.6 — Link margin and coverage</h2>
+<p class="intro">Coverage is where available received power equals sensitivity plus reserve. Change reserve or EIRP and compare the boundaries.</p>
+<div class="chart" id="coverage-chart"></div><div class="table-wrap" id="coverage-table"></div>
+<p class="note">No modeled coverage means even the 1 m reference point fails the policy. Residual margin ≥ 0 is a deterministic criterion, not an outage probability.</p>
+</section>
+<section class="section" id="tradeoff">
+<h2>2.7 — Fixed-rate architecture design</h2>
+<p class="intro">Compare all four modulations at the same desired raw bit rate. Unlike 2.5–2.6, this panel derives a different symbol rate for each mode.</p>
+<div class="controls" id="design-controls"></div>
+<div class="split"><div class="chart" id="trade-bw"></div><div class="chart" id="trade-margin"></div></div>
+<div class="table-wrap" id="trade-table"></div>
+<div id="decision" class="callout" aria-live="polite"></div>
+<p class="note">Nominal signal bandwidth = (1 + 0.25) × symbol rate. Feasibility checks both margin and available nominal bandwidth; range depends only on the link budget. Green indicates a passed constraint; red indicates failure; amber on the residual chart indicates margin passes but bandwidth fails. The noise measurement bandwidth control is not a clipping RF filter. Raw rate excludes FEC and overhead.</p>
+</section>
+<section class="section" id="integration">
+<h2>2.8 — End-to-end link and adaptive modem</h2>
+<div class="diagram" aria-label="Signal flow"><span class="node">Bits</span><span class="arrow">→</span><span class="node">Mapper</span><span class="arrow">→</span><span class="node">RF received energy + AWGN</span><span class="arrow">→</span><span class="node">Normalize · detect</span><span class="arrow">→</span><span class="node">BER / EVM</span></div>
+<div class="metrics" id="adaptive-metrics"></div>
+<div class="chart" id="rate-chart"></div>
+<p class="note">This analytical adaptive policy maximizes raw rate at fixed symbol rate. Inactive means no eligible mode under the selected reserve; no bits are sent, so BER/EVM observation is undefined.</p>
+<h3 style="margin-top:22px">Recorded Monte Carlo validation — reference configuration</h3>
+<p class="intro">This panel is deliberately fixed to 2.4 GHz, EIRP 22 dBm, NF 5 dB, n=3, net gain +1 dB, 10 Mbaud and 290 K. Controls above do not rerun these simulations. Select a mode to inspect the recorded trials; all cases use 200,000 symbols (seed 2026, paired across distances within mode).</p>
+<div class="control" style="max-width:230px"><label for="validation-mode">Recorded modulation</label><select id="validation-mode"><option value="2">BPSK</option><option value="4">QPSK</option><option value="16" selected>16-QAM</option><option value="64">64-QAM</option></select></div>
+<div class="chart" id="validation-chart"></div>
+<div class="legend" aria-label="BER markers">— Theory (line) &nbsp; ○ Nonzero simulated BER &nbsp; ▼ Zero-error 95% upper bound</div>
+<p class="note">Downward triangles are conservative bounds derived from independent symbols; they are not measured BER values. Lines connect theory values at recorded distances; theory below 10⁻⁸ is clipped at the plot boundary, and all numeric values remain in the table.</p>
+<div class="table-wrap" id="validation-table"></div>
+<div class="metrics" id="boundary-metrics"></div>
+<div class="split"><div class="chart" id="boundary-chart"></div><div class="chart" id="evm-chart"></div></div>
+<p class="note">Sensitivity boundaries are computed at zero reserve and target BER 0.001. Error bars are approximate 95% intervals based on per-symbol fractions of bit errors. EVM comparison refers to the selected mode forced at 100 m, not the adaptive policy.</p>
+</section>
+<footer class="footer">Analytical and software-simulated examples only. No hardware/standards conformance or measured field reliability is claimed. See the <a href="technical-guide.html">technical guide</a> for formulas, source API, experiments and limitations.</footer>
+</main>
+<script id="dataset" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("dataset").textContent);
+const modes=[2,4,16,64], names={2:"BPSK",4:"QPSK",16:"16-QAM",64:"64-QAM"}, colors={2:"#2563aa",4:"#087f77",16:"#b7791f",64:"#aa4353"};
+const $=id=>document.getElementById(id);
+const stateDefaults={tx:20,txgain:3,txloss:1,rxgain:1,freq:2.4,n:3,distance:100,nf:5,bn:20,rs:10,reserve:10,ber:"0.001",goal:40,bwlimit:25};
+const state={...stateDefaults};
+const controls=[
+ ["tx","Conducted TX power",0,30,1,"dBm"],["txgain","TX antenna gain",-2,10,1,"dBi"],["txloss","TX feeder loss",0,5,.5,"dB"],
+ ["rxgain","Net RX antenna gain",-5,10,1,"dB"],["freq","Carrier frequency",1,6,.1,"GHz"],["n","Path exponent",2,4,.1,""],
+ ["distance","Distance",10,350,5,"m"],["nf","Receiver NF",1,10,.5,"dB"],["bn","Noise measurement BW",5,80,1,"MHz"],
+ ["rs","Symbol rate",1,40,1,"Mbaud"],["reserve","Design reserve",0,20,1,"dB"],["ber","BER target",null,null,null,""]];
+const designControls=[["goal","Required raw bit rate",5,100,5,"Mbps"],["bwlimit","Available nominal BW",5,60,1,"MHz"]];
+const f=(v,d=2)=>Number(v).toFixed(d);
+const sci=v=>Number(v).toExponential(3);
+const thermal=data.noise_density_dbm_hz, c=299792458;
+const esFrom=(p,nf,rs)=>p-thermal-nf-10*Math.log10(rs*1e6);
+const fspl=(freq,d=1)=>20*Math.log10(4*Math.PI*freq*1e9*d/c);
+const loss=(freq,d,n)=>fspl(freq)+10*n*Math.log10(d);
+const threshold=(m)=>data.thresholds[state.ber][String(m)];
+const eirp=()=>state.tx+state.txgain-state.txloss;
+const prAt=d=>eirp()+state.rxgain-loss(state.freq,d,state.n);
+const noiseAt=(bn,nf=state.nf)=>thermal+nf+10*Math.log10(bn*1e6);
+const sens=(m,rs=state.rs)=>thermal+state.nf+10*Math.log10(rs*1e6)+threshold(m);
+const boundary=(m,res=state.reserve,rs=state.rs)=>{
+ const head=eirp()+state.rxgain-fspl(state.freq)-sens(m,rs)-res;
+ return head < -1e-10 ? null : Math.pow(10,Math.max(head,0)/(10*state.n));
+};
+const range=(from,to,num)=>Array.from({length:num},(_,i)=>from+(to-from)*i/(num-1));
+const esc=s=>String(s).replace(/[&<>"']/g,a=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[a]));
+function buildControls(where,items){
+ $(where).innerHTML=items.map(([key,label,min,max,step,unit])=>key==="ber"?
+ '<div class="control"><label for="c-ber">Target uncoded BER</label><select id="c-ber"><option value="0.01">0.01</option><option value="0.001" selected>0.001</option><option value="0.0001">0.0001</option><option value="0.00001">0.00001</option></select></div>':
+ '<div class="control"><label for="c-'+key+'">'+esc(label)+' <output id="o-'+key+'" for="c-'+key+'"></output></label><input type="range" id="c-'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+state[key]+'" aria-label="'+esc(label)+'"></div>').join("");
+ for(const [key,,,,,unit] of items){const el=$("c-"+key);el.addEventListener(key==="ber"?"change":"input",()=>{state[key]=key==="ber"?el.value:Number(el.value);render();});}
+}
+function syncControls(){for(const [key,,,,step,unit] of [...controls,...designControls]){
+ const e=$("c-"+key);e.value=state[key];if(key!=="ber")$("o-"+key).textContent=f(state[key],step<1?1:0)+(unit?" "+unit:"");
+}}
+function metrics(id,values){$(id).innerHTML=values.map(([a,b])=>'<div class="metric"><span>'+esc(a)+'</span><strong>'+esc(b)+'</strong></div>').join("");}
+function table(id,headers,rows){$(id).innerHTML='<table><thead><tr>'+headers.map(a=>'<th scope="col">'+esc(a)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>'<td'+(v==="Pass"?' class="ok"':v==="Fail"?' class="bad"':"")+'>'+esc(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';}
+function legend(items){return '<div class="legend">'+items.map(([a,b])=>'<span><i class="swatch" style="background:'+b+'"></i>'+esc(a)+'</span>').join("")+'</div>';}
+function axes(o){
+ const W=540,H=280,L=66,R=18,T=20,B=53,PW=W-L-R,PH=H-T-B;
+ const [xmin,xmax]=o.x,[ymin,ymax]=o.y;
+ const tx=v=>o.logx?Math.log10(v):v,ty=v=>o.logy?Math.log10(v):v;
+ const X=v=>L+(tx(v)-tx(xmin))/(tx(xmax)-tx(xmin))*PW;
+ const Y=v=>T+(1-(ty(v)-ty(ymin))/(ty(ymax)-ty(ymin)))*PH;
+ let s='<svg role="img" aria-label="'+esc(o.title)+'" viewBox="0 0 '+W+' '+H+'"><title>'+esc(o.title)+'</title><defs><clipPath id="clip-'+o.id+'"><rect x="'+L+'" y="'+T+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
+ for(const [v,t] of o.yticks){const y=Y(v);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#e0e7ee"/><text x="'+(L-7)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#526578">'+esc(t)+'</text>';}
+ for(const [v,t] of o.xticks){const x=X(v);s+='<line x1="'+x+'" x2="'+x+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#e0e7ee"/><text x="'+x+'" y="'+(H-B+20)+'" text-anchor="middle" font-size="11" fill="#526578">'+esc(t)+'</text>';}
+ s+='<path d="M'+L+' '+T+'V'+(H-B)+'H'+(W-R)+'" stroke="#687d8e" fill="none"/><text x="'+(L+PW/2)+'" y="'+(H-11)+'" font-size="12" text-anchor="middle" fill="#324a5c">'+esc(o.xlabel)+'</text><text transform="translate(15 '+(T+PH/2)+') rotate(-90)" text-anchor="middle" font-size="12" fill="#324a5c">'+esc(o.ylabel)+'</text><g clip-path="url(#clip-'+o.id+')">';
+ return {s,X,Y,W,H,L,R,T,B,end:'</g></svg>'};
+}
+const ticks=(a,b,num=5)=>range(a,b,num).map(v=>[v,f(v,Math.abs(b-a)<10?1:0)]);
+function line(a,pts,color,dash=""){if(!pts.length)return "";return '<path d="'+pts.map((p,i)=>(i?"L":"M")+a.X(p[0])+" "+a.Y(p[1])).join(" ")+'" fill="none" stroke="'+color+'" stroke-width="2.4" '+(dash?'stroke-dasharray="'+dash+'"':"")+'/>';}
+function dot(a,x,y,color,title,kind="circle"){let X=a.X(x),Y=a.Y(y);return kind==="down"?'<path d="M'+(X-5)+' '+(Y-4)+'L'+(X+5)+' '+(Y-4)+'L'+X+' '+(Y+6)+'Z" fill="'+color+'"><title>'+esc(title)+'</title></path>':'<circle cx="'+X+'" cy="'+Y+'" r="4.2" fill="white" stroke="'+color+'" stroke-width="2"><title>'+esc(title)+'</title></circle>';}
+function vertical(a,x,y0,y1){return line(a,[[x,y0],[x,y1]],"#64748b","5 4");}
+function drawLine(id,title,x,y,xt,yt,xlabel,ylabel,series,opt={}){
+ const a=axes({id,title,x,y,xticks:xt,yticks:yt,xlabel,ylabel,logx:opt.logx,logy:opt.logy});
+ let s=a.s;
+ for(const r of series)s+=line(a,r.points,r.color,r.dash);
+ if(opt.marker!==undefined)s+=vertical(a,opt.marker,y[0],y[1]);
+ if(opt.dots)for(const p of opt.dots)s+=dot(a,p.x,p.y,p.color,p.title,p.kind);
+ $(id).innerHTML='<h3>'+esc(title)+'</h3>'+s+a.end+legend(series.map(r=>[r.name,r.color]));
+}
+function bar(id,title,labels,series,unit,opt={}){
+ const vals=series.flatMap(r=>r.values.filter(v=>v!==null)),lo=opt.lo??Math.min(0,...vals),hi=opt.hi??Math.max(0,...vals);
+ const low=lo<0?lo*1.12:lo,high=hi>0?hi*1.17:hi===low?low+1:hi;
+ const ylow=low,yhigh=high===low?low+1:high;
+ const n=labels.length,a=axes({id,title,x:[-.55,n-.45],y:[ylow,yhigh],
+ xticks:labels.map((v,i)=>[i,v]),yticks:ticks(ylow,yhigh),xlabel:opt.xlabel||"Modulation",ylabel:unit});
+ let s=a.s;
+ if(ylow<=0&&yhigh>=0)s+=line(a,[[-.55,0],[n-.45,0]],"#7a8899");
+ const width=0.7/series.length;
+ series.forEach((r,j)=>r.values.forEach((v,i)=>{
+   if(v===null)return;
+   const start=i-.35+j*width+.025,x=a.X(start),w=a.X(start+width-.05)-x;
+   const base=ylow>0?ylow:yhigh<0?yhigh:0;
+   const y=Math.min(a.Y(v),a.Y(base)),h=Math.max(1,Math.abs(a.Y(v)-a.Y(base)));
+   s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+(r.colors?r.colors[i]:r.color)+'"><title>'+esc(labels[i]+" · "+r.name+": "+f(v)+" "+unit)+'</title></rect>';
+   const dy=v<base?14:-5;
+   s+='<text x="'+(x+w/2)+'" y="'+(a.Y(v)+dy)+'" text-anchor="middle" font-size="10" fill="#324a5c">'+esc(f(v,opt.decimals??1))+'</text>';
+ }));
+ $(id).innerHTML='<h3>'+esc(title)+'</h3>'+s+a.end+legend(series.map(r=>[r.name,r.color||"#64748b"]));
+}
+function renderValidation(){
+ const M=Number($("validation-mode").value),rows=data.sweep.filter(r=>r.M===M).sort((a,b)=>a.distance_m-b.distance_m);
+ const xmax=Math.ceil(rows.at(-1).distance_m/25)*25;
+ const a=axes({id:"validation-chart",title:names[M]+" BER versus distance",x:[1,xmax],y:[1e-8,.3],logy:true,
+ xticks:ticks(1,xmax),yticks:[1e-8,1e-6,1e-4,.001,.01,.1].map(v=>[v,v===.001?"0.001":v.toExponential(0)]),
+ xlabel:"Distance (m)",ylabel:"Uncoded BER"});
+ let s=a.s+line(a,rows.map(r=>[r.distance_m,Math.max(r.ber_theory,1e-300)]),colors[M])+line(a,[[1,1e-3],[xmax,1e-3]],"#64748b","5 4");
+ for(const r of rows){
+  const v=r.errors?r.ber:r.upper;
+  if(v>=1e-8)s+=dot(a,r.distance_m,v,colors[M],f(r.distance_m)+" m; "+(r.errors?"BER "+sci(v):"95% upper bound "+sci(v)),r.errors?"circle":"down");
+ }
+ $("validation-chart").innerHTML='<h3>'+names[M]+' — BER vs. distance</h3>'+s+a.end;
+ table("validation-table",["Distance (m)","Bits","Errors","Theory","Observed BER","Zero-error bound"],rows.map(r=>[f(r.distance_m),r.n_bits.toLocaleString("en-US"),r.errors,sci(r.ber_theory),r.errors?sci(r.ber):"0 observed",r.upper?sci(r.upper):"—"]));
+ const selected=data.boundary.find(r=>r.M===M),forced=data.forced.find(r=>r.M===M);
+ metrics("boundary-metrics",[["Zero-reserve boundary",f(selected.distance_m)+" m"],["Errors at boundary",selected.errors.toLocaleString("en-US")],["BER at boundary",sci(selected.ber)],["Target BER","0.001"]]);
+ const b=axes({id:"boundary-chart",title:"BER at sensitivity boundary",x:[-.5,3.5],y:[.75,1.25],xticks:modes.map((m,i)=>[i,names[m]]),yticks:[.8,.9,1,1.1,1.2].map(v=>[v,f(v,1)]),xlabel:"Modulation",ylabel:"BER (×10⁻³)"});
+ let g=b.s+line(b,[[-.5,1],[3.5,1]],"#b7791f","5 4");
+ data.boundary.forEach((r,i)=>{
+  const low=r.lower95*1e3,high=r.upper95*1e3;
+  g+=line(b,[[i,low],[i,high]],colors[r.M])+line(b,[[i-.07,low],[i+.07,low]],colors[r.M])+line(b,[[i-.07,high],[i+.07,high]],colors[r.M])+dot(b,i,r.ber*1e3,colors[r.M],"Measured "+sci(r.ber));
+ });
+ $("boundary-chart").innerHTML='<h3>BER at sensitivity boundary</h3>'+g+b.end+legend([["Target", "#b7791f"],["Simulation ± approx. 95% interval","#087f77"]]);
+ bar("evm-chart",names[M]+" EVM at 100 m",["Theory","Simulation"],[{name:"RMS EVM",values:[forced.evm_theory,forced.evm],color:"#087f77"}],"%",{xlabel:"Method",decimals:3});
+}
+function render(){
+ syncControls();
+ const e=eirp(),pr=prAt(state.distance),pn=noiseAt(state.bn),rf=pr-pn,es=esFrom(pr,state.nf,state.rs),M=Number($("inspect-mode").value);
+ const eligible=modes.filter(m=>es-threshold(m)-state.reserve>=-1e-10),best=eligible.at(-1)||0;
+ metrics("scenario-metrics",[["EIRP",f(e)+" dBm"],["Received power",f(pr)+" dBm"],["Symbol SNR",f(es)+" dB"],["Adaptive raw rate",f(best?state.rs*Math.log2(best):0,1)+" Mbps"]]);
+ metrics("power-metrics",[["Conducted power",f(Math.pow(10,state.tx/10),1)+" mW"],["EIRP",f(e)+" dBm"],["EIRP equivalent",f(Math.pow(10,e/10),1)+" mW"],["Net RX gain",f(state.rxgain,1)+" dB"]]);
+ // Waterfall-equivalent absolute levels (not a sum of two absolute dBm values).
+ drawLine("power-chart","Power through the link budget",[0,3],[Math.min(pr,e,state.tx)-8,Math.max(pr,e,state.tx)+8],[[0,"TX"],[1,"+ antenna"],[2,"− feeder"],[3,"RX input"]],ticks(Math.min(pr,e,state.tx)-8,Math.max(pr,e,state.tx)+8),"Link reference point","Power (dBm)",[{name:"Power at reference points",color:"#205a93",points:[[0,state.tx],[1,state.tx+state.txgain],[2,e],[3,pr]]}],{dots:[[0,state.tx],[1,state.tx+state.txgain],[2,e],[3,pr]].map(p=>({x:p[0],y:p[1],color:"#205a93",title:f(p[1])+" dBm"}))});
+ const dvals=range(1,350,160);
+ metrics("path-metrics",[["Reference path loss",f(fspl(state.freq))+" dB"],["Loss at receiver",f(loss(state.freq,state.distance,state.n))+" dB"],["Received power",f(pr)+" dBm"]]);
+ const bands=[2.4,5,6], selected=state.freq;
+ const pathSeries=bands.map((b,i)=>({name:b+" GHz",color:["#2563aa","#087f77","#aa4353"][i],points:dvals.map(d=>[d,loss(b,d,state.n)])}));
+ if(!bands.includes(selected))pathSeries.push({name:selected.toFixed(1)+" GHz selected",color:"#b7791f",dash:"5 3",points:dvals.map(d=>[d,loss(selected,d,state.n)])});
+ const pathVals=pathSeries.flatMap(r=>r.points.map(p=>p[1])),py0=Math.floor(Math.min(...pathVals)/10)*10,py1=Math.ceil(Math.max(...pathVals)/10)*10;
+ drawLine("path-chart","Path loss comparison",[1,350],[py0,py1],[[1,"1"],[10,"10"],[100,"100"],[350,"350"]],ticks(py0,py1),"Distance (m, log scale)","Path loss (dB)",pathSeries,{logx:true,marker:state.distance,dots:[{x:state.distance,y:loss(selected,state.distance,state.n),title:f(loss(selected,state.distance,state.n))+" dB",color:"#172b3d"}]});
+ metrics("noise-metrics",[["Thermal density",f(thermal)+" dBm/Hz"],["Noise factor",f(Math.pow(10,state.nf/10))+"×"],["Effective noise floor",f(pn)+" dBm"],["Effective density",sci(1.380649e-23*290*Math.pow(10,state.nf/10))+" W/Hz"]]);
+ const noiseSeries=[{name:"Thermal (NF 0 dB)",color:"#8da5b8",points:range(5,80,76).map(b=>[b,noiseAt(b,0)])},{name:"Selected NF "+f(state.nf,1)+" dB",color:"#087f77",points:range(5,80,76).map(b=>[b,noiseAt(b)])}];
+ drawLine("noise-chart","Noise power vs. measurement bandwidth",[5,80],[-110,-80],[[5,"5"],[20,"20"],[40,"40"],[60,"60"],[80,"80"]],[[-110,"−110"],[-100,"−100"],[-90,"−90"],[-80,"−80"]],"Noise bandwidth (MHz)","Noise floor (dBm)",noiseSeries,{marker:state.bn,dots:[{x:state.bn,y:pn,color:"#087f77",title:f(pn)+" dBm"}]});
+ const eb=es-10*Math.log10(Math.log2(M));
+ metrics("snr-metrics",[["RF SNR",f(rf)+" dB"],["Es/N0",f(es)+" dB"],[names[M]+" Eb/N0",f(eb)+" dB"],["Received energy/symbol",sci(Math.pow(10,(pr-30)/10)/(state.rs*1e6))+" J"]]);
+ const snrVals=[rf,es,eb];
+ bar("snr-chart","Reference-dependent SNR",["RF SNR","Es/N0","Eb/N0"],[{name:"SNR",values:snrVals,color:"#205a93"}],"dB",{xlabel:"SNR reference"});
+ bar("sens-chart","Required received input power",modes.map(m=>names[m]),[{name:"Sensitivity",values:modes.map(m=>sens(m)),colors:modes.map(m=>colors[m])}],"dBm",{hi:0,decimals:2});
+ table("sens-table",["Mode","Required Es/N0 (dB)","Sensitivity (dBm)","Raw rate (Mbps)"],modes.map(m=>[names[m],f(threshold(m)),f(sens(m)),f(state.rs*Math.log2(m),1)]));
+ bar("coverage-chart","Maximum modeled distance",modes.map(m=>names[m]),[{name:"Zero reserve",color:"#8eb3d4",values:modes.map(m=>boundary(m,0))},{name:"Selected reserve",color:"#087f77",values:modes.map(m=>boundary(m))}],"m");
+ table("coverage-table",["Mode","Raw margin (dB)","Residual (dB)","Range (m)","Eligible?"],modes.map(m=>{const res=pr-sens(m)-state.reserve,dist=boundary(m);return [names[m],f(pr-sens(m)),f(res),dist===null?"None":f(dist),res>=-1e-10?"Pass":"Fail"];}));
+ const designs=modes.map(m=>{const r=state.goal/Math.log2(m),bw=1.25*r,sm=sens(m,r),margin=pr-sm-state.reserve;return{m,r,bw,sm,margin,range:boundary(m,state.reserve,r),ok:margin>=-1e-10&&bw<=state.bwlimit+1e-9};});
+ bar("trade-bw","Required nominal bandwidth",modes.map(m=>names[m]),[{name:"Bandwidth",color:"#205a93",values:designs.map(a=>a.bw),colors:designs.map(a=>a.bw<=state.bwlimit?"#087f77":"#ad4452")}],"MHz",{decimals:2});
+ bar("trade-margin","Residual link margin",modes.map(m=>names[m]),[{name:"Residual",color:"#087f77",values:designs.map(a=>a.margin),colors:designs.map(a=>a.margin<0?"#ad4452":a.ok?"#087f77":"#b7791f")}],"dB",{decimals:2});
+ table("trade-table",["Mode","Mbaud","Nominal BW (MHz)","Sensitivity (dBm)","Residual (dB)","Range (m)","Feasible"],designs.map(a=>[names[a.m],f(a.r),f(a.bw),f(a.sm),f(a.margin),a.range===null?"None":f(a.range),a.ok?"Pass":"Fail"]));
+ const choices=designs.filter(a=>a.ok);
+ $("decision").textContent=choices.length?"Feasible choices: "+choices.map(a=>names[a.m]).join(", ")+". Compare bandwidth, power, RF cost and implementation reserve.":"No candidate meets both required rate, link reserve and available nominal bandwidth. Change EIRP, NF, distance, bandwidth limit or raw rate; compare the costs.";
+ metrics("adaptive-metrics",[["Selected modulation",best?names[best]:"Inactive"],["Raw rate",f(best?state.rs*Math.log2(best):0,1)+" Mbps"],["Residual margin",best?f(es-threshold(best)-state.reserve)+" dB":"Not eligible"],["Hypothetical AWGN EVM",f(100*Math.pow(10,-es/20))+"%"]]);
+ const maxRate=state.rs*6;
+ const pts=[[1,0]];let edge=1;
+ const steps=[64,16,4,2];
+ const series=[];
+ for(const m of steps){
+   if(edge>=350)break;const end=boundary(m);if(end===null||end<edge)continue;
+   const last=Math.min(end,350),rate=state.rs*Math.log2(m);
+   series.push({name:names[m],color:colors[m],points:[[edge,rate],[last,rate]]});
+   edge=last;
+ }
+ // One continuous staircase with exact range transitions.
+ let stair=[];for(const r of series){if(stair.length)stair.push([r.points[0][0],r.points[0][1]]);stair.push(...r.points);}
+ if(!stair.length)stair=[[1,0],[350,0]];
+ else if(stair.at(-1)[0]<350){const end=stair.at(-1)[0];stair.push([end,0],[350,0]);}
+ drawLine("rate-chart","Adaptive raw PHY rate",[1,350],[0,maxRate*1.08],[[1,"1"],[50,"50"],[100,"100"],[150,"150"],[200,"200"],[250,"250"],[300,"300"],[350,"350"]],[[0,"0"],[state.rs,""+state.rs],[2*state.rs,""+2*state.rs],[4*state.rs,""+4*state.rs],[6*state.rs,""+6*state.rs]],"Distance (m)","Raw PHY rate (Mbps)",[{name:"Selected raw rate",color:"#087f77",points:stair}],{marker:state.distance,dots:[{x:state.distance,y:best?state.rs*Math.log2(best):0,color:"#172b3d",title:best?names[best]:"Inactive"}]});
+ renderValidation();
+}
+buildControls("controls",controls);buildControls("design-controls",designControls);
+$("reset").addEventListener("click",()=>{Object.assign(state,stateDefaults);$("inspect-mode").value="4";$("validation-mode").value="16";render();});
+$("inspect-mode").addEventListener("change",render);
+$("validation-mode").addEventListener("change",renderValidation);
+render();
+</script>
+</body></html>
