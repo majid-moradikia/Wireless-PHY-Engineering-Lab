@@ -24,18 +24,24 @@ a{color:var(--ink);text-underline-offset:.18em}a:focus-visible{outline:2px solid
 table{width:100%;border-collapse:collapse;font-size:.91rem;margin:1.2rem 0;overflow-wrap:anywhere}
 th{text-align:left;background:#eaf0f4;font-weight:600}td,th{padding:.65rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
 pre{background:#eff3f6!important;border:1px solid var(--line);border-radius:6px;padding:1rem;overflow-x:auto;font-size:.87rem;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.91em}p code,li code{color:#174367;background:#eef2f5;padding:.1em .3em;border-radius:3px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.91em}p code,li code{color:#174367;background:#eef2f5;padding:.1em .3em;border-radius:3px;overflow-wrap:anywhere;word-break:break-word;white-space:normal}
 figure{margin:1.4rem 0;text-align:center}img{max-width:100%;height:auto}figcaption{color:var(--muted);font-size:.88rem}
 p:has(>math[display=block]){overflow-x:auto;padding:.35rem 0;margin:1rem 0}
 math[display=block]{display:block;margin:.25rem auto;max-width:none}
 blockquote{border-left:3px solid #b86f1e;padding:.2rem 1rem;margin-left:0}
-@media(max-width:640px){body{padding:1.5rem 1.1rem;font-size:14px}table{display:block;overflow-x:auto}h2{font-size:1.45rem}}
+@media(max-width:640px){body{padding:1.5rem 1.1rem;font-size:14px}table{display:block;overflow-x:auto}h2{font-size:1.45rem}p,li{overflow-wrap:anywhere}p:has(>math),li:has(>math){overflow-x:auto;max-width:100%}div.sourceCode,pre{overflow-x:auto;max-width:100%}}
 """
 def transform(p):
     raw=p.read_text(encoding="utf-8")
     raw=re.sub(r'```mermaid.*?```',"**Signal flow:** RF conditions → SNR and modulation choice; bits → mapper → channel → receiver → decisions. Known references are used by the validation module, never by the detector.",raw,flags=re.S)
     lines=raw.splitlines()
+    fenced=False
     for i,line in enumerate(lines):
+        if line.startswith("```"):
+            fenced=not fenced
+            continue
+        if fenced:
+            continue
         if line.startswith("# "):
             lines[i]="## "+line[2:]+" {#"+anchors[p.resolve()]+"}"
         elif line.startswith("## "):
@@ -65,7 +71,8 @@ def transform(p):
         # The reading edition is standalone, even without extracted source files.
         rel=full.relative_to(repo).as_posix() if full.is_relative_to(repo) else target
         return f'{label} (`{rel}`)'
-    return re.sub(r'(!?)\[([^\]]+)\]\(([^)]+)\)',link,raw)
+    parts=re.split(r'(^```[^\n]*\n.*?^```[^\n]*$)',raw,flags=re.M|re.S)
+    return ''.join(part if i%2 else re.sub(r'(!?)\[([^\]]+)\]\(([^)]+)\)',link,part) for i,part in enumerate(parts))
 
 def main():
     intro="""This reading edition combines the technical sections and interview reference. [Project 01](../index.html) · [Interactive laboratory](index.html) · [Executed notebook reading editions](notebooks.html). The laboratory contains the parameter controls; the repository archive contains all source files and datasets. Local source references below identify paths within that archive rather than unresolved web links.
