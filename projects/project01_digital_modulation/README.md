@@ -6,20 +6,9 @@ This project implements a reusable, coherent, complex-baseband modem for BPSK, Q
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    C["RF conditions"] --> S["SNR calculation"]
-    S --> A["Modulation selection"]
-    B["Information bits"] --> M["Gray mapper"]
-    A --> M
-    M --> N["Complex AWGN / impairment"]
-    N --> D["ML-equivalent receiver"]
-    D --> R["Recovered bits"]
-    B --> V["BER / EVM / theory"]
-    R --> V
-    M --> V
-    N --> V
-```
+![Digital modem architecture and validation signal paths](results/modem_architecture.png)
+
+Solid arrows carry the signal or control flow. Dashed arrows supply the known bits, transmitted and received symbols, and detected bits to validation only.
 
 **Boundary of the model.** Uncoded, equiprobable bits; symbol-rate baseband samples; identity channel with ideal timing and carrier synchronization except for explicit fault injection; average reference symbol energy $E_s=1$ unless configured otherwise. RF link calculations assume a receiver near 290 K, specified equivalent noise bandwidth and input-referred noise figure. No filters, RF hardware, channel estimation, OFDM, coding, packet scheduler or standards-compliance claim is implied.
 
@@ -38,7 +27,7 @@ flowchart LR
 
 ## Explore the results
 
-- [Interactive laboratory](../../docs/index.html): controlled experiments across the eight sections (open locally or through GitHub Pages once deployed).
+- [Interactive laboratory](https://majid-moradikia.github.io/Wireless-PHY-Engineering-Lab/): controlled experiments across the eight sections. The offline HTML file is `docs/index.html` in the repository root.
 - [Source code](../../shared_phy): separate mapper, channel, receiver, theoretical reference, metrics, adaptation and link-budget functions.
 - [Numerical experiments](experiment.py): integrate the independent blocks rather than duplicate their implementations.
 - [Recorded data](results): BER and EVM sweeps, exact thresholds and threshold verification, dynamic adaptation, RF-to-PHY link sweep and fault-injection results.
