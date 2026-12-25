@@ -36,7 +36,7 @@ flowchart LR
 - [Launch the interactive PHY lab](https://majid-moradikia.github.io/Wireless-PHY-Engineering-Lab/) — GitHub Pages. [Offline HTML](docs/index.html).
 - [Interview review](projects/project01_digital_modulation/interview_review.md) — concise reference, validation reasoning and diagnostic questions.
 - [Experimental notebooks](projects/project01_digital_modulation/notebooks/README.md) — optional runnable investigations.
-- [Download the complete Project 01 release](Project_01_release.zip).
+- [Download the complete Project 01 release](https://github.com/majid-moradikia/Wireless-PHY-Engineering-Lab/blob/main/Project_01_release.zip).
 - [Reproducible results](projects/project01_digital_modulation/results/) and [shared implementation](shared_phy/).
 
 ## Run and reproduce
