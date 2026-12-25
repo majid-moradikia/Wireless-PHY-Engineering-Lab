@@ -1,0 +1,201 @@
+{
+  "budget": {
+    "path_loss_db": 100.0520080561155,
+    "pr_dbm": -77.0520080561155,
+    "noise_dbm": -95.9648872375883,
+    "snr_db": 18.912879181472803,
+    "esn0_db": 21.923179138112616,
+    "ebn0_db": 18.912879181472803,
+    "n0_w_hz": 1.2661386918778057e-20
+  },
+  "flat": [
+    {
+      "name": "AWGN",
+      "BER": 0.0,
+      "errors": 0,
+      "bits": 5120000,
+      "drops": 20000,
+      "ber_se": 0.0,
+      "outage": 0.0,
+      "outage_count": 0,
+      "median_EVM": 0.08006146868776483,
+      "channel_power": 1.0,
+      "block_error": 0.0,
+      "theory_outage": 0.0,
+      "theory_BER": 4.8966472891465936e-36
+    },
+    {
+      "name": "Shadow only",
+      "BER": 0.0003064453125,
+      "errors": 1569,
+      "bits": 5120000,
+      "drops": 20000,
+      "ber_se": 3.010924488746882e-05,
+      "outage": 0.02205,
+      "outage_count": 441,
+      "median_EVM": 0.07954006198337227,
+      "channel_power": 1.0,
+      "block_error": 0.01685,
+      "theory_outage": 0.02166269621030301,
+      "theory_BER": 0.0003434322206080967
+    },
+    {
+      "name": "Rayleigh",
+      "BER": 0.002885546875,
+      "errors": 14774,
+      "bits": 5120000,
+      "drops": 20000,
+      "ber_se": 0.00015989832007554493,
+      "outage": 0.058,
+      "outage_count": 1160,
+      "median_EVM": 0.09677056874310967,
+      "channel_power": 0.9927477526794066,
+      "block_error": 0.04955,
+      "theory_outage": 0.059486035588071,
+      "theory_BER": 0.003180481311857264
+    },
+    {
+      "name": "Rayleigh + shadow",
+      "BER": 0.0074833984375,
+      "errors": 38315,
+      "bits": 5120000,
+      "drops": 20000,
+      "ber_se": 0.00026906265368282145,
+      "outage": 0.11905,
+      "outage_count": 2381,
+      "median_EVM": 0.10252945081161421,
+      "channel_power": 0.9927477526794066,
+      "block_error": 0.1036,
+      "theory_outage": 0.1180901743162669,
+      "theory_BER": 0.007446765648161545
+    },
+    {
+      "name": "Rician + shadow",
+      "BER": 0.0016767578125,
+      "errors": 8585,
+      "bits": 5120000,
+      "drops": 20000,
+      "ber_se": 0.0001008276475779032,
+      "outage": 0.0534,
+      "outage_count": 1068,
+      "median_EVM": 0.087751477569627,
+      "channel_power": 0.9995223741012432,
+      "block_error": 0.0437,
+      "theory_outage": 0.05324677630649066,
+      "theory_BER": 0.001833093251529303
+    },
+    {
+      "name": "Nakagami + shadow",
+      "BER": 0.001843359375,
+      "errors": 9438,
+      "bits": 5120000,
+      "drops": 20000,
+      "ber_se": 0.00010673987006999328,
+      "outage": 0.0607,
+      "outage_count": 1214,
+      "median_EVM": 0.09029055897935037,
+      "channel_power": 0.9977794915586826,
+      "block_error": 0.05015,
+      "theory_outage": 0.05945952989175286,
+      "theory_BER": 0.00185467178862319
+    }
+  ],
+  "coverage": [
+    {
+      "branches": 1,
+      "outage_100m": 0.1180901743162669,
+      "range_99_m": 40.16553530836325
+    },
+    {
+      "branches": 2,
+      "outage_100m": 0.05945952989175286,
+      "range_99_m": 64.19924506149975
+    },
+    {
+      "branches": 3,
+      "outage_100m": 0.04361658491356571,
+      "range_99_m": 72.36624506577134
+    },
+    {
+      "branches": 4,
+      "outage_100m": 0.03685078231315617,
+      "range_99_m": 76.26616073110394
+    }
+  ],
+  "selective": [
+    {
+      "distance": 100,
+      "receiver": "raw",
+      "BER": 0.2323671875,
+      "errors": 297430,
+      "bits": 1280000,
+      "EVM": 0.8613188430449578
+    },
+    {
+      "distance": 100,
+      "receiver": "MMSE",
+      "BER": 0.0,
+      "errors": 0,
+      "bits": 1280000,
+      "EVM": 0.12588330094773945
+    },
+    {
+      "distance": 200,
+      "receiver": "raw",
+      "BER": 0.18387578125,
+      "errors": 235361,
+      "bits": 1280000,
+      "EVM": 0.9059435634001587
+    },
+    {
+      "distance": 200,
+      "receiver": "MMSE",
+      "BER": 0.0010125,
+      "errors": 1296,
+      "bits": 1280000,
+      "EVM": 0.3066099754303868
+    }
+  ],
+  "aging": [
+    {
+      "age_ms": 0,
+      "rho": 1.0,
+      "ideal_BER": 0.0031595,
+      "stale_BER": 0.0031595,
+      "bits": 2000000,
+      "theory_stale_BER": 0.003180481311857275
+    },
+    {
+      "age_ms": 0.1,
+      "rho": 0.9985792818552367,
+      "ideal_BER": 0.003171,
+      "stale_BER": 0.004545,
+      "bits": 2000000,
+      "theory_stale_BER": 0.004580268087746919
+    },
+    {
+      "age_ms": 0.5,
+      "rho": 0.9647837864135608,
+      "ideal_BER": 0.003228,
+      "stale_BER": 0.0363315,
+      "bits": 2000000,
+      "theory_stale_BER": 0.03625522831558331
+    },
+    {
+      "age_ms": 1,
+      "rho": 0.8628483467424451,
+      "ideal_BER": 0.0032095,
+      "stale_BER": 0.116958,
+      "bits": 2000000,
+      "theory_stale_BER": 0.11692207074064559
+    },
+    {
+      "age_ms": 2,
+      "rho": 0.5073795988676325,
+      "ideal_BER": 0.0031945,
+      "stale_BER": 0.308818,
+      "bits": 2000000,
+      "theory_stale_BER": 0.3085242915548564
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+test_aging (test_models.Models.test_aging) ... ok
+test_cdf_limits (test_models.Models.test_cdf_limits) ... ok
+test_cfr_two_path (test_models.Models.test_cfr_two_path) ... ok
+test_coherence_bw (test_models.Models.test_coherence_bw) ... ok
+test_convolution (test_models.Models.test_convolution) ... ok
+test_fading_power (test_models.Models.test_fading_power) ... ok
+test_freq_corr (test_models.Models.test_freq_corr) ... ok
+test_invalid_inputs (test_models.Models.test_invalid_inputs) ... ok
+test_mmse (test_models.Models.test_mmse) ... ok
+test_modem (test_models.Models.test_modem) ... ok
+test_mrc_limit (test_models.Models.test_mrc_limit) ... ok
+test_noise (test_models.Models.test_noise) ... ok
+test_pdp (test_models.Models.test_pdp) ... ok
+test_reference_budget (test_models.Models.test_reference_budget) ... ok
+test_reproducible (test_models.Models.test_reproducible) ... ok
+test_selective_symbol_rate (test_models.Models.test_selective_symbol_rate) ... ok
+test_shadow (test_models.Models.test_shadow) ... ok
+test_temporal (test_models.Models.test_temporal) ... ok
+test_zero_upper (test_models.Models.test_zero_upper) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.128s
+
+OK
